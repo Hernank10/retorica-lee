@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142b3b">
+<title>Retórica Lee · Libro digital interactivo</title>
+<style>
+:root{--ink:#172b3a;--muted:#637482;--paper:#f5f1e8;--card:#fffdf8;--blue:#183b52;--gold:#c58d3d;--line:#e5ded1;--shadow:0 18px 48px #152c3c12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Georgia,"Times New Roman",serif}
+a{color:inherit}.hero{background:linear-gradient(125deg,#102a3b,#24536a 65%,#426b75);color:#fff;padding:64px max(6vw,24px) 58px;position:relative;overflow:hidden}.hero:after{content:"R";position:absolute;right:7vw;top:-100px;font:400 440px/1 Georgia;color:#ffffff0b}.eyebrow{font:700 12px/1.4 system-ui;letter-spacing:.2em;text-transform:uppercase;color:#e6c48f}.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.02;margin:16px 0;max-width:850px;font-weight:500}.hero p{max-width:690px;color:#e1e9ec;font-size:19px}.hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;font:600 12px system-ui;letter-spacing:.08em}.hero-meta span{border:1px solid #ffffff45;border-radius:99px;padding:8px 13px}
+main{max-width:1180px;margin:auto;padding:38px 24px 80px}.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:28px}.search{flex:1;min-width:230px;max-width:460px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:13px 15px;font:15px system-ui;color:var(--ink)}.progress-wrap{font:13px system-ui;color:var(--muted)}.progress{height:7px;width:170px;background:#e5ded1;border-radius:10px;overflow:hidden;margin-top:6px}.progress i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:38px 0 18px}.section-head h2{font-size:30px;font-weight:500;margin:0}.section-head p{margin:0;color:var(--muted);font:13px system-ui}.chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.chapter{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:170px;transition:transform .2s,border-color .2s}.chapter:hover{transform:translateY(-3px);border-color:#c9a36e}.chapter .num{font:700 11px system-ui;letter-spacing:.15em;color:var(--gold)}.chapter h3{font-size:19px;line-height:1.3;margin:10px 0 16px;font-weight:500}.chapter a{margin-top:auto;text-decoration:none;color:var(--blue);font:700 13px system-ui}.chapter a:hover{text-decoration:underline}.chapter small{color:var(--muted);font:12px system-ui}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.art{border:1px solid var(--line);background:var(--card);border-radius:14px;overflow:hidden;cursor:pointer;padding:0;text-align:left;color:inherit;box-shadow:var(--shadow)}.art img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e8e2d7}.art span{display:block;padding:10px 13px;font:600 13px system-ui}
+.note{margin:38px 0 0;padding:22px 24px;border-left:3px solid var(--gold);background:#eee8dc;color:#40515d;border-radius:0 12px 12px 0}.note strong{color:var(--ink)}footer{background:#102a3b;color:#d7e1e5;padding:28px max(6vw,24px);font:13px system-ui}footer p{max-width:1180px;margin:auto}
+dialog{border:0;border-radius:16px;padding:0;max-width:min(94vw,1000px);width:100%;background:#101b23;color:white;box-shadow:0 30px 90px #0008}dialog::backdrop{background:#07131dcc}.viewer{position:relative}.viewer img{display:block;width:100%;max-height:78vh;object-fit:contain;background:#0b1116}.viewer-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font:13px system-ui}.viewer button{border:1px solid #ffffff50;background:#ffffff12;color:white;border-radius:9px;padding:8px 12px;cursor:pointer}.viewer-controls{display:flex;gap:8px}.close{position:absolute;right:12px;top:12px;background:#0009!important}
+@media(max-width:600px){.hero{padding-top:46px}.hero h1{font-size:44px}.section-head{display:block}.section-head p{margin-top:5px}.progress{width:120px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="eyebrow">Edición digital · Lectura, pensamiento y escritura</div>
+  <h1>Retórica Lee</h1>
+  <p>Un recorrido por catorce capítulos y dieciocho ilustraciones. Lee a tu ritmo, vuelve a cada capítulo y explora la historia a través de sus imágenes.</p>
+  <div class="hero-meta"><span>14 capítulos</span><span>18 ilustraciones</span><span>Libro digital interactivo</span></div>
+</header>
+<main>
+  <div class="toolbar">
+    <input class="search" id="search" type="search" placeholder="Buscar un capítulo…" aria-label="Buscar capítulos">
+    <div class="progress-wrap"><span id="progressText">Lectura: 0 de 14 capítulos abiertos</span><div class="progress"><i id="progressBar"></i></div></div>
+  </div>
+  <section aria-labelledby="chaptersTitle">
+    <div class="section-head"><h2 id="chaptersTitle">El libro</h2><p>Selecciona un capítulo para abrirlo.</p></div>
+    <div class="chapters" id="chapters"></div>
+  </section>
+  <section aria-labelledby="galleryTitle">
+    <div class="section-head"><h2 id="galleryTitle">Galería de ilustraciones</h2><p>Selecciona una imagen para ampliarla.</p></div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+  <aside class="note"><strong>Una invitación a leer:</strong> este libro no termina al cerrar una página. Puedes regresar a los capítulos, observar las ilustraciones y construir tu propio itinerario de lectura.</aside>
+</main>
+<footer><p>Retórica Lee · Libro digital local. Para conservar el funcionamiento sin conexión, mantén esta página junto a los archivos de los 14 capítulos y la carpeta <code>comic</code>.</p></footer>
+<dialog id="lightbox"><div class="viewer"><button class="close" id="closeViewer" aria-label="Cerrar">✕</button><img id="viewerImage" alt=""><div class="viewer-bar"><span id="viewerCaption"></span><div class="viewer-controls"><button id="prevImage">← Anterior</button><button id="nextImage">Siguiente →</button></div></div></div></dialog>
+<script>
+const chapters = Array.from({length:14},(_,i)=>({n:i+1,file:`retorica_lee_cap${i+1}.html`,title:`Capítulo ${i+1}`}));
+const images = Array.from({length:18},(_,i)=>({n:i+1,file:`comic/comic_${String(i+1).padStart(2,'0')}.jpg`,title:`Ilustración ${i+1}`}));
+const opened = new Set(JSON.parse(localStorage.getItem('retoricaLeeOpened')||'[]'));
+const chaptersNode=document.getElementById('chapters');
+function renderChapters(filter=''){
+  chaptersNode.innerHTML='';
+  chapters.filter(c=>c.title.toLowerCase().includes(filter.toLowerCase())).forEach(c=>{
+    const card=document.createElement('article');card.className='chapter';
+    card.innerHTML=`<span class="num">CAPÍTULO ${String(c.n).padStart(2,'0')}</span><h3>${c.title}</h3><small>${opened.has(c.n)?'Visitado':'Pendiente de lectura'}</small><a href="${c.file}" data-chapter="${c.n}">Abrir capítulo →</a>`;
+    chaptersNode.append(card);
+  });
+  updateProgress();
+}
+function updateProgress(){document.getElementById('progressText').textContent=`Lectura: ${opened.size} de 14 capítulos abiertos`;document.getElementById('progressBar').style.width=`${opened.size/14*100}%`;}
+chaptersNode.addEventListener('click',e=>{const a=e.target.closest('[data-chapter]');if(!a)return;const n=Number(a.dataset.chapter);opened.add(n);localStorage.setItem('retoricaLeeOpened',JSON.stringify([...opened]));});
+document.getElementById('search').addEventListener('input',e=>renderChapters(e.target.value));
+renderChapters();
+const gallery=document.getElementById('gallery');
+images.forEach((im,i)=>{const b=document.createElement('button');b.className='art';b.type='button';b.innerHTML=`<img src="${im.file}" alt="${im.title}" loading="lazy"><span>${String(im.n).padStart(2,'0')} · ${im.title}</span>`;b.addEventListener('click',()=>showImage(i));gallery.append(b);});
+const dlg=document.getElementById('lightbox'),vimg=document.getElementById('viewerImage'),caption=document.getElementById('viewerCaption');let current=0;
+function showImage(i){current=(i+images.length)%images.length;vimg.src=images[current].file;vimg.alt=images[current].title;caption.textContent=`${images[current].title} · ${current+1} de ${images.length}`;if(!dlg.open)dlg.showModal();}
+document.getElementById('prevImage').onclick=()=>showImage(current-1);
+document.getElementById('nextImage').onclick=()=>showImage(current+1);
+document.getElementById('closeViewer').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+document.addEventListener('keydown',e=>{if(!dlg.open)return;if(e.key==='ArrowLeft')showImage(current-1);if(e.key==='ArrowRight')showImage(current+1);});
+</script>
+</body>
+</html>
