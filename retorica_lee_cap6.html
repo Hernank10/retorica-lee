@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retorica+ Lee · Capítulo 6 · Castellano A1</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  body{background:#f4f6fb;font-family:system-ui,Segoe UI,Roboto,sans-serif;transition:background .3s,color .3s}
+  body.oscuro{background:#0f172a;color:#e2e8f0}
+  body.oscuro .card{background:#1e293b;color:#e2e8f0}
+  body.oscuro .list-group-item{background:#1e293b;color:#e2e8f0;border-color:#334155}
+  body.oscuro .vocab-item:hover{background:#334155}
+  body.oscuro .text-muted{color:#94a3b8!important}
+  body.oscuro .btn-outline-primary{color:#93c5fd;border-color:#93c5fd}
+  body.oscuro .form-check-label{color:#e2e8f0}
+  body.oscuro .form-control{background:#0f172a;color:#e2e8f0;border-color:#334155}
+  .hero{background:linear-gradient(135deg,#1e3a8a,#6d28d9);color:#fff;border-radius:1rem}
+  .card{border:none;border-radius:1rem;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+  .menu-btn{text-align:left;font-weight:600}
+  .correcto{background:#d1fae5!important;border-left:6px solid #10b981}
+  .incorrecto{background:#fee2e2!important;border-left:6px solid #ef4444}
+  body.oscuro .correcto{background:#064e3b!important;color:#d1fae5}
+  body.oscuro .incorrecto{background:#7f1d1d!important;color:#fee2e2}
+  .texto-lectura{font-size:1.15rem;line-height:1.9}
+  .vocab-item{cursor:pointer;transition:.2s}
+  .vocab-item:hover{background:#eef2ff}
+  .progreso-barra{height:1.2rem;font-size:.75rem}
+  .tema-btn{position:fixed;top:1rem;right:1rem;z-index:1000}
+</style>
+</head>
+<body>
+
+<button class="btn btn-sm btn-outline-secondary tema-btn" onclick="toggleTema()" id="btnTema">🌙 Modo oscuro</button>
+
+<div class="container py-4">
+
+  <!-- HERO -->
+  <div class="hero p-4 mb-4">
+    <h1 class="h3 mb-1">🚀 Retorica+ Lee</h1>
+    <p class="mb-0">Castellano A1 · <strong>Capítulo 6: El vector del Quijote</strong></p>
+    <div class="progress mt-3">
+      <div id="barraProgreso" class="progress-bar progreso-barra bg-warning" style="width:0%">0%</div>
+    </div>
+  </div>
+
+  <!-- MENÚ -->
+  <div id="menu" class="row g-3 mb-4">
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('lectura')">📖 Leer el texto</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('vocabulario')">🔤 Vocabulario</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('literal')">✅ Comprensión literal</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('inferencial')">🧠 Inferencial</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('compuestas')">🔗 Oraciones compuestas</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('escritura')">✍️ Producción escrita</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('escucha')">🎧 Escucha y repite</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-success w-100 menu-btn" onclick="mostrar('reto')">🏆 Reto final</button></div>
+  </div>
+
+  <!-- SECCIONES -->
+  <div id="secciones">
+
+    <!-- LECTURA -->
+    <div id="sec-lectura" class="card p-4 mb-4 d-none">
+      <h2 class="h5">📖 Lee el texto</h2>
+      <p class="texto-lectura">
+        La nave Retorica+ llegó a una llanura grande. Había molinos de viento y un camino de tierra. Por el camino caminaban dos hombres: uno flaco y otro gordo. El flaco llevaba una lanza. El gordo iba en un burro.
+      </p>
+      <p class="texto-lectura">
+        —Ese es el hidalgo —dijo la nave—. Y ese es su escudero. Estamos en el siglo XVII. Esta es la tierra de Don Quijote.
+      </p>
+      <p class="texto-lectura">
+        El profesor bajó de la nave. Los dos hombres se detuvieron.
+      </p>
+      <p class="texto-lectura">
+        —¿Usted es el que corrige oraciones compuestas? —preguntó el hidalgo.<br>
+        —Sí.
+      </p>
+      <p class="texto-lectura">
+        El hidalgo le tendió una página. En ella había una oración:
+      </p>
+      <p class="texto-lectura fst-italic">
+        En un lugar de la Mancha, de cuyo nombre no quiero acordarme, no ha mucho tiempo que vivía un hidalgo de los de lanza en astillero, adarga antigua, rocín flaco y galgo corredor.
+      </p>
+      <p class="texto-lectura">
+        El profesor la leyó dos veces. Luego miró al robot.
+      </p>
+      <p class="texto-lectura">
+        —¿Qué ves?<br>
+        —Veo una oración que no subordina: acumula. Y al acumular, crea mundo. Es perfecta.
+      </p>
+      <p class="texto-lectura">
+        —No —dijo el hidalgo—. Le falta duda. Yo sé quién soy. Pero no sé si el narrador sabe quién soy. Y si el narrador no lo sabe, entonces yo no soy. O soy otro. O soy muchos.
+      </p>
+      <p class="texto-lectura">
+        —Usted no quiere que le corrija la oración —dijo el profesor—. Usted quiere que le corrija la autoría.
+      </p>
+      <p class="texto-lectura">
+        —Exacto. Yo no escribí esto. Lo escribió un sabio moro. Y el sabio moro lo copió de otro. Y el otro lo oyó de alguien. ¿Quién es el autor?
+      </p>
+      <p class="texto-lectura">
+        —Todos —dijo el robot—. La autoría es un vector. No un punto.
+      </p>
+      <p class="texto-lectura">
+        El escudero se acercó. Era bajito y redondo.
+      </p>
+      <p class="texto-lectura">
+        —Si el señor quiere, yo le digo una cosa —dijo—. Este señor no está loco. Está cuerdo en un mundo que no lo está. Y por eso parece loco.
+      </p>
+      <p class="texto-lectura">
+        —¿Qué ves? —preguntó el profesor al robot.
+      </p>
+      <p class="texto-lectura">
+        —Veo dos condicionales encadenadas. "Si el mundo está loco, el que está cuerdo parece loco". Es sabiduría popular. Es perfecta. Pero no es gramática. Es vida.
+      </p>
+      <p class="texto-lectura">
+        El hidalgo y el escudero siguieron su camino. Antes de irse, el hidalgo se dio la vuelta.
+      </p>
+      <p class="texto-lectura">
+        —Cuando llegue al año 3000, dígale a la máquina que yo no sé quién soy. Que me deje ser muchos. Que me deje ser todos. Que me deje ser ninguno. Y dígale que <em>aunque me vectorice, si me lee, entonces sigo siendo vida</em>.
+      </p>
+      <p class="text-muted mb-0"><small>265 palabras · 3-4 minutos de lectura</small></p>
+      <button class="btn btn-primary mt-3" onclick="marcarHecho('lectura')">✔ He leído el texto</button>
+    </div>
+
+    <!-- VOCABULARIO -->
+    <div id="sec-vocabulario" class="card p-4 mb-4 d-none">
+      <h2 class="h5">🔤 Vocabulario clave</h2>
+      <p class="text-muted">Toca cada palabra para ver su definición.</p>
+      <div class="list-group">
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>llanura</strong> — terreno plano y grande<div class="def d-none mt-1 text-primary">Ejemplo: Llegó a una llanura grande.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>molino</strong> — máquina para moler grano<div class="def d-none mt-1 text-primary">Ejemplo: Había molinos de viento.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>hidalgo</strong> — hombre noble, pero no rico<div class="def d-none mt-1 text-primary">Ejemplo: Ese es el hidalgo.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>escudero</strong> — hombre que sirve a un caballero<div class="def d-none mt-1 text-primary">Ejemplo: Ese es su escudero.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>lanza</strong> — arma larga y puntiaguda<div class="def d-none mt-1 text-primary">Ejemplo: El flaco llevaba una lanza.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>burro</strong> — animal que carga peso<div class="def d-none mt-1 text-primary">Ejemplo: El gordo iba en un burro.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>tierra</strong> — suelo<div class="def d-none mt-1 text-primary">Ejemplo: Un camino de tierra.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>autoría</strong> — quién es el autor<div class="def d-none mt-1 text-primary">Ejemplo: Usted quiere que le corrija la autoría.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>sabio moro</strong> — personaje inventado por Cervantes<div class="def d-none mt-1 text-primary">Ejemplo: Lo escribió un sabio moro.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>cuerdo/a</strong> — con juicio<div class="def d-none mt-1 text-primary">Ejemplo: Está cuerdo en un mundo que no lo está.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>loco/a</strong> — sin juicio<div class="def d-none mt-1 text-primary">Ejemplo: Parece loco.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>vector</strong> — dirección y magnitud; en la app, unidad de sentido<div class="def d-none mt-1 text-primary">Ejemplo: La autoría es un vector.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>condicional</strong> — oración que indica condición<div class="def d-none mt-1 text-primary">Ejemplo: "Si el mundo está loco..." es condicional.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>vectorizar</strong> — convertir en datos ordenados<div class="def d-none mt-1 text-primary">Ejemplo: Aunque me vectorice, sigo siendo vida.</div></div>
+      </div>
+      <button class="btn btn-primary mt-3" onclick="marcarHecho('vocabulario')">✔ He estudiado el vocabulario</button>
+    </div>
+
+    <!-- COMPRENSIÓN LITERAL -->
+    <div id="sec-literal" class="card p-4 mb-4 d-none">
+      <h2 class="h5">✅ Comprensión literal</h2>
+      <div id="preguntasLiteral"></div>
+      <button class="btn btn-primary mt-2" onclick="corregir('literal')">Corregir</button>
+      <div id="res-literal" class="mt-3"></div>
+    </div>
+
+    <!-- INFERENCIAL -->
+    <div id="sec-inferencial" class="card p-4 mb-4 d-none">
+      <h2 class="h5">🧠 Comprensión inferencial</h2>
+      <div id="preguntasInferencial"></div>
+      <button class="btn btn-primary mt-2" onclick="corregir('inferencial')">Corregir</button>
+      <div id="res-inferencial" class="mt-3"></div>
+    </div>
+
+    <!-- ORACIONES COMPUESTAS -->
+    <div id="sec-compuestas" class="card p-4 mb-4 d-none">
+      <h2 class="h5">🔗 Oraciones compuestas</h2>
+      <div id="preguntasCompuestas"></div>
+      <button class="btn btn-primary mt-2" onclick="corregir('compuestas')">Corregir</button>
+      <div id="res-compuestas" class="mt-3"></div>
+    </div>
+
+    <!-- ESCRITURA -->
+    <div id="sec-escritura" class="card p-4 mb-4 d-none">
+      <h2 class="h5">✍️ Producción escrita</h2>
+      <p>Escribe 30-50 palabras sobre el texto. Usa al menos: <strong>Quijote, autor, aunque, porque</strong>.</p>
+      <textarea id="textoEscritura" class="form-control" rows="5" placeholder="Escribe aquí..."></textarea>
+      <button class="btn btn-primary mt-2" onclick="corregirEscritura()">Evaluar</button>
+      <div id="res-escritura" class="mt-3"></div>
+    </div>
+
+    <!-- ESCUCHA -->
+    <div id="sec-escucha" class="card p-4 mb-4 d-none">
+      <h2 class="h5">🎧 Escucha y repite</h2>
+      <p class="text-muted">Pulsa 🔊 para oír la frase.</p>
+      <ul class="list-group">
+        <li class="list-group-item d-flex justify-content-between align-items-center">Ese es el hidalgo. Y ese es su escudero.<button class="btn btn-sm btn-outline-primary" onclick="hablar('Ese es el hidalgo. Y ese es su escudero.')">🔊</button></li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">En un lugar de la Mancha, de cuyo nombre no quiero acordarme...<button class="btn btn-sm btn-outline-primary" onclick="hablar('En un lugar de la Mancha, de cuyo nombre no quiero acordarme.')">🔊</button></li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">La autoría es un vector. No un punto.<button class="btn btn-sm btn-outline-primary" onclick="hablar('La autoría es un vector. No un punto.')">🔊</button></li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">Este señor no está loco. Está cuerdo en un mundo que no lo está.<button class="btn btn-sm btn-outline-primary" onclick="hablar('Este señor no está loco. Está cuerdo en un mundo que no lo está.')">🔊</button></li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">Aunque me vectorice, si me lee, sigo siendo vida.<button class="btn btn-sm btn-outline-primary" onclick="hablar('Aunque me vectorice, si me lee, sigo siendo vida.')">🔊</button></li>
+      </ul>
+      <button class="btn btn-primary mt-3" onclick="marcarHecho('escucha')">✔ He escuchado y repetido</button>
+    </div>
+
+    <!-- RETO FINAL -->
+    <div id="sec-reto" class="card p-4 mb-4 d-none">
+      <h2 class="h5">🏆 Reto final</h2>
+      <p>Completa todas las secciones para desbloquear la insignia <strong>Escudero del Quijote</strong> 🐴.</p>
+      <ul id="listaReto" class="list-group mb-3"></ul>
+      <button class="btn btn-success" onclick="comprobarReto()">Comprobar reto</button>
+      <div id="res-reto" class="mt-3"></div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER + EXPORT/IMPORT -->
+  <footer class="text-center text-muted small mt-4">
+    Retorica+ Lee · A1 · Capítulo 6 ·
+    <button class="btn btn-link btn-sm p-0" onclick="exportarJSON()">💾 Exportar progreso</button> ·
+    <button class="btn btn-link btn-sm p-0" onclick="document.getElementById('fileImport').click()">📂 Importar</button> ·
+    <button class="btn btn-link btn-sm p-0" onclick="reiniciar()">🔄 Reiniciar</button>
+    <input type="file" id="fileImport" accept="application/json" class="d-none" onchange="importarJSON(event)">
+  </footer>
+</div>
+
+<script>
+/* ====== ESTADO Y PROGRESO ====== */
+const CLAVE = 'retorica_lee_cap6';
+let estado = JSON.parse(localStorage.getItem(CLAVE)) || {hechos:{}, literal:null, inferencial:null, compuestas:null, escritura:null};
+
+function guardar(){ localStorage.setItem(CLAVE, JSON.stringify(estado)); actualizarProgreso(); }
+function marcarHecho(id){ estado.hechos[id]=true; guardar(); alert('✔ Sección marcada como completada'); }
+
+function actualizarProgreso(){
+  const total = 8;
+  const hechos = Object.keys(estado.hechos).filter(k=>estado.hechos[k]).length
+    + (estado.literal?.ok?1:0) + (estado.inferencial?.ok?1:0)
+    + (estado.compuestas?.ok?1:0) + (estado.escritura?.ok?1:0);
+  const pct = Math.min(100, Math.round(hechos/total*100));
+  const barra = document.getElementById('barraProgreso');
+  barra.style.width = pct+'%';
+  barra.textContent = pct+'%';
+}
+
+/* ====== NAVEGACIÓN ====== */
+function mostrar(sec){
+  document.querySelectorAll('#secciones > div').forEach(d=>d.classList.add('d-none'));
+  const el = document.getElementById('sec-'+sec);
+  if(el) el.classList.remove('d-none');
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(sec==='reto') pintarReto();
+}
+
+/* ====== VOCABULARIO ====== */
+function toggleDef(el){ el.querySelector('.def').classList.toggle('d-none'); }
+
+/* ====== PREGUNTAS ====== */
+const preguntasLiteral = [
+  {q:'¿Qué había en la llanura?', op:['Casas','Molinos de viento','Árboles','Ríos'], ok:1},
+  {q:'¿Cómo eran los dos hombres?', op:['Altos y fuertes','Uno flaco y otro gordo','Jóvenes','Viejos'], ok:1},
+  {q:'¿Quién iba en un burro?', op:['El hidalgo','El escudero','El profesor','El robot'], ok:1},
+  {q:'¿En qué siglo están?', op:['Siglo XV','Siglo XVII','Siglo XIX','Siglo XXI'], ok:1},
+  {q:'¿Qué le tendió el hidalgo al profesor?', op:['Una lanza','Una página con una oración','Un libro','Un mapa'], ok:1},
+  {q:'¿Qué le falta a la oración según el hidalgo?', op:['Duda','Verbos','Sujeto','Comas'], ok:0}
+];
+const preguntasInferencial = [
+  {q:'El hidalgo sabe quién es.', op:['Verdadero','Falso','No se dice'], ok:0, just:'Pista: "Yo sé quién soy".'},
+  {q:'El hidalgo dice que él escribió el libro.', op:['Verdadero','Falso','No se dice'], ok:1, just:'Pista: "Yo no escribí esto. Lo escribió un sabio moro".'},
+  {q:'El escudero cree que su señor está loco.', op:['Verdadero','Falso','No se dice'], ok:1, just:'Pista: "Este señor no está loco. Está cuerdo en un mundo que no lo está".'},
+  {q:'El robot dice que la autoría es un punto.', op:['Verdadero','Falso','No se dice'], ok:1, just:'Pista: "La autoría es un vector. No un punto".'}
+];
+const preguntasCompuestas = [
+  {q:'Une con "y": Había molinos. Había un camino de tierra.', op:['Había molinos y había un camino de tierra.','Había molinos pero había un camino de tierra.','Había molinos porque había un camino de tierra.'], ok:0},
+  {q:'Une con "pero": Yo sé quién soy. No sé si el narrador lo sabe.', op:['Yo sé quién soy y no sé si el narrador lo sabe.','Yo sé quién soy, pero no sé si el narrador lo sabe.','Yo sé quién soy porque no sé si el narrador lo sabe.'], ok:1},
+  {q:'Une con "porque": El escudero sigue al hidalgo. El mundo está loco.', op:['El escudero sigue al hidalgo porque el mundo está loco.','El escudero sigue al hidalgo pero el mundo está loco.','El escudero sigue al hidalgo y el mundo está loco.'], ok:0},
+  {q:'Elige el conector: La autoría no es un punto, ___ un vector.', op:['y','sino','porque','aunque'], ok:1},
+  {q:'Elige el conector: ___ me vectorice, si me lee, sigo siendo vida.', op:['Porque','Aunque','Pero','Y'], ok:1}
+];
+
+function pintarPreguntas(id, lista){
+  const cont = document.getElementById('preguntas'+id.charAt(0).toUpperCase()+id.slice(1));
+  cont.innerHTML = lista.map((p,i)=>`
+    <div class="mb-3 p-2 border rounded" id="p-${id}-${i}">
+      <p class="fw-bold mb-2">${i+1}. ${p.q}</p>
+      ${p.op.map((o,j)=>`<div class="form-check"><input class="form-check-input opcion" type="radio" name="${id}-${i}" value="${j}" id="${id}-${i}-${j}"><label class="form-check-label" for="${id}-${i}-${j}">${o}</label></div>`).join('')}
+      ${p.just?`<small class="text-muted">${p.just}</small>`:''}
+    </div>`).join('');
+}
+pintarPreguntas('literal', preguntasLiteral);
+pintarPreguntas('inferencial', preguntasInferencial);
+pintarPreguntas('compuestas', preguntasCompuestas);
+
+function corregir(id){
+  const lista = id==='literal'?preguntasLiteral : id==='inferencial'?preguntasInferencial : preguntasCompuestas;
+  let aciertos=0;
+  lista.forEach((p,i)=>{
+    const sel = document.querySelector(`input[name="${id}-${i}"]:checked`);
+    const div = document.getElementById(`p-${id}-${i}`);
+    div.classList.remove('correcto','incorrecto');
+    if(sel && +sel.value===p.ok){ div.classList.add('correcto'); aciertos++; }
+    else { div.classList.add('incorrecto'); }
+  });
+  const ok = aciertos===lista.length;
+  estado[id] = {aciertos, total:lista.length, ok};
+  guardar();
+  document.getElementById('res-'+id).innerHTML = `<div class="alert ${ok?'alert-success':'alert-warning'}">Aciertos: <strong>${aciertos}/${lista.length}</strong> ${ok?'🎉 ¡Perfecto!':'Revisa las respuestas marcadas en rojo.'}</div>`;
+}
+
+/* ====== ESCRITURA ====== */
+function corregirEscritura(){
+  const txt = document.getElementById('textoEscritura').value.trim();
+  const palabras = txt.split(/\s+/).filter(Boolean);
+  const req = ['quijote','autor','aunque','porque'];
+  const faltan = req.filter(r=>!txt.toLowerCase().includes(r));
+  const ok = palabras.length>=30 && faltan.length===0;
+  estado.escritura = {ok, palabras:palabras.length, faltan};
+  guardar();
+  document.getElementById('res-escritura').innerHTML = `<div class="alert ${ok?'alert-success':'alert-warning'}">
+    Palabras: <strong>${palabras.length}</strong> (mínimo 30)<br>
+    ${faltan.length? 'Faltan: <strong>'+faltan.join(', ')+'</strong>' : '✔ Usaste todas las palabras requeridas.'}
+  </div>`;
+}
+
+/* ====== AUDIO ====== */
+function hablar(t){
+  if(!('speechSynthesis' in window)){ alert('Tu navegador no soporta audio.'); return; }
+  const u = new SpeechSynthesisUtterance(t);
+  u.lang = 'es-ES'; u.rate = .9;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+
+/* ====== RETO ====== */
+function pintarReto(){
+  const items = [
+    ['lectura','📖 Leer el texto', estado.hechos.lectura],
+    ['vocabulario','🔤 Estudiar vocabulario', estado.hechos.vocabulario],
+    ['literal','✅ Comprensión literal', estado.literal?.ok],
+    ['inferencial','🧠 Inferencial', estado.inferencial?.ok],
+    ['compuestas','🔗 Oraciones compuestas', estado.compuestas?.ok],
+    ['escritura','✍️ Producción escrita', estado.escritura?.ok],
+    ['escucha','🎧 Escucha y repite', estado.hechos.escucha]
+  ];
+  document.getElementById('listaReto').innerHTML = items.map(([id,txt,ok])=>
+    `<li class="list-group-item d-flex justify-content-between">${txt}<span>${ok?'✅':'⬜'}</span></li>`).join('');
+}
+function comprobarReto(){
+  const items = [estado.hechos.lectura, estado.hechos.vocabulario, estado.literal?.ok, estado.inferencial?.ok, estado.compuestas?.ok, estado.escritura?.ok, estado.hechos.escucha];
+  const ok = items.every(Boolean);
+  document.getElementById('res-reto').innerHTML = ok
+    ? `<div class="alert alert-success">🏆 ¡Insignia desbloqueada: <strong>Escudero del Quijote</strong> 🐴!<br>Has completado el Capítulo 6.</div>`
+    : `<div class="alert alert-warning">Todavía falta alguna sección. Revisa la lista.</div>`;
+}
+
+/* ====== TEMA OSCURO ====== */
+function toggleTema(){
+  document.body.classList.toggle('oscuro');
+  const oscuro = document.body.classList.contains('oscuro');
+  document.getElementById('btnTema').textContent = oscuro ? '☀️ Modo claro' : '🌙 Modo oscuro';
+  localStorage.setItem(CLAVE+'_tema', oscuro ? 'oscuro' : 'claro');
+}
+(function(){
+  const t = localStorage.getItem(CLAVE+'_tema');
+  if(t==='oscuro'){ document.body.classList.add('oscuro'); document.getElementById('btnTema').textContent='☀️ Modo claro'; }
+})();
+
+/* ====== EXPORTAR / IMPORTAR JSON ====== */
+function exportarJSON(){
+  const data = {capitulo:6, clave:CLAVE, estado, exportado:new Date().toISOString()};
+  const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'retorica_lee_cap6_progreso.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function importarJSON(ev){
+  const file = ev.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e=>{
+    try{
+      const data = JSON.parse(e.target.result);
+      if(!data.estado) throw new Error('Formato inválido');
+      estado = data.estado;
+      guardar();
+      alert('✔ Progreso importado correctamente.');
+    }catch(err){ alert('❌ Error al importar: '+err.message); }
+  };
+  reader.readAsText(file);
+}
+
+/* ====== REINICIAR ====== */
+function reiniciar(){
+  if(confirm('¿Reiniciar todo el progreso?')){
+    localStorage.removeItem(CLAVE);
+    estado = {hechos:{}, literal:null, inferencial:null, compuestas:null, escritura:null};
+    actualizarProgreso();
+    document.querySelectorAll('.alert').forEach(a=>a.remove());
+    document.querySelectorAll('.correcto,.incorrecto').forEach(d=>d.classList.remove('correcto','incorrecto'));
+    document.getElementById('textoEscritura').value='';
+  }
+}
+
+actualizarProgreso();
+</script>
+</body>
+</html>

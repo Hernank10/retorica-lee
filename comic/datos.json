@@ -1,0 +1,110 @@
+﻿[
+    {
+        "id":  1,
+        "archivo":  "comic_01.jpg",
+        "titulo":  "Viñeta 1",
+        "descripcion":  "Descripción de la viñeta 1"
+    },
+    {
+        "id":  2,
+        "archivo":  "comic_02.jpg",
+        "titulo":  "Viñeta 2",
+        "descripcion":  "Descripción de la viñeta 2"
+    },
+    {
+        "id":  3,
+        "archivo":  "comic_03.jpg",
+        "titulo":  "Viñeta 3",
+        "descripcion":  "Descripción de la viñeta 3"
+    },
+    {
+        "id":  4,
+        "archivo":  "comic_04.jpg",
+        "titulo":  "Viñeta 4",
+        "descripcion":  "Descripción de la viñeta 4"
+    },
+    {
+        "id":  5,
+        "archivo":  "comic_05.jpg",
+        "titulo":  "Viñeta 5",
+        "descripcion":  "Descripción de la viñeta 5"
+    },
+    {
+        "id":  6,
+        "archivo":  "comic_06.jpg",
+        "titulo":  "Viñeta 6",
+        "descripcion":  "Descripción de la viñeta 6"
+    },
+    {
+        "id":  7,
+        "archivo":  "comic_07.jpg",
+        "titulo":  "Viñeta 7",
+        "descripcion":  "Descripción de la viñeta 7"
+    },
+    {
+        "id":  8,
+        "archivo":  "comic_08.jpg",
+        "titulo":  "Viñeta 8",
+        "descripcion":  "Descripción de la viñeta 8"
+    },
+    {
+        "id":  9,
+        "archivo":  "comic_09.jpg",
+        "titulo":  "Viñeta 9",
+        "descripcion":  "Descripción de la viñeta 9"
+    },
+    {
+        "id":  10,
+        "archivo":  "comic_10.jpg",
+        "titulo":  "Viñeta 10",
+        "descripcion":  "Descripción de la viñeta 10"
+    },
+    {
+        "id":  11,
+        "archivo":  "comic_11.jpg",
+        "titulo":  "Viñeta 11",
+        "descripcion":  "Descripción de la viñeta 11"
+    },
+    {
+        "id":  12,
+        "archivo":  "comic_12.jpg",
+        "titulo":  "Viñeta 12",
+        "descripcion":  "Descripción de la viñeta 12"
+    },
+    {
+        "id":  13,
+        "archivo":  "comic_13.jpg",
+        "titulo":  "Viñeta 13",
+        "descripcion":  "Descripción de la viñeta 13"
+    },
+    {
+        "id":  14,
+        "archivo":  "comic_14.jpg",
+        "titulo":  "Viñeta 14",
+        "descripcion":  "Descripción de la viñeta 14"
+    },
+    {
+        "id":  15,
+        "archivo":  "comic_15.jpg",
+        "titulo":  "Viñeta 15",
+        "descripcion":  "Descripción de la viñeta 15"
+    },
+    {
+        "id":  16,
+        "archivo":  "comic_16.jpg",
+        "titulo":  "Viñeta 16",
+        "descripcion":  "Descripción de la viñeta 16"
+    },
+    {
+        "id":  17,
+        "archivo":  "comic_17.jpg",
+        "titulo":  "Viñeta 17",
+        "descripcion":  "Descripción de la viñeta 17"
+    },
+    {
+        "id":  18,
+        "archivo":  "comic_18.jpg",
+        "titulo":  "Viñeta 18",
+        "descripcion":  "Descripción de la viñeta 18"
+    }
+]

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retorica+ Lee · Capítulo 10 · Castellano A1</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  body{background:#f4f6fb;font-family:system-ui,Segoe UI,Roboto,sans-serif;transition:background .3s,color .3s}
+  body.oscuro{background:#0f172a;color:#e2e8f0}
+  body.oscuro .card{background:#1e293b;color:#e2e8f0}
+  body.oscuro .list-group-item{background:#1e293b;color:#e2e8f0;border-color:#334155}
+  body.oscuro .vocab-item:hover{background:#334155}
+  body.oscuro .text-muted{color:#94a3b8!important}
+  body.oscuro .btn-outline-primary{color:#93c5fd;border-color:#93c5fd}
+  body.oscuro .form-check-label{color:#e2e8f0}
+  body.oscuro .form-control{background:#0f172a;color:#e2e8f0;border-color:#334155}
+  .hero{background:linear-gradient(135deg,#1e3a8a,#6d28d9);color:#fff;border-radius:1rem}
+  .card{border:none;border-radius:1rem;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+  .menu-btn{text-align:left;font-weight:600}
+  .correcto{background:#d1fae5!important;border-left:6px solid #10b981}
+  .incorrecto{background:#fee2e2!important;border-left:6px solid #ef4444}
+  body.oscuro .correcto{background:#064e3b!important;color:#d1fae5}
+  body.oscuro .incorrecto{background:#7f1d1d!important;color:#fee2e2}
+  .texto-lectura{font-size:1.15rem;line-height:1.9}
+  .vocab-item{cursor:pointer;transition:.2s}
+  .vocab-item:hover{background:#eef2ff}
+  .progreso-barra{height:1.2rem;font-size:.75rem}
+  .tema-btn{position:fixed;top:1rem;right:1rem;z-index:1000}
+</style>
+</head>
+<body>
+
+<button class="btn btn-sm btn-outline-secondary tema-btn" onclick="toggleTema()" id="btnTema">🌙 Modo oscuro</button>
+
+<div class="container py-4">
+
+  <!-- HERO -->
+  <div class="hero p-4 mb-4">
+    <h1 class="h3 mb-1">🚀 Retorica+ Lee</h1>
+    <p class="mb-0">Castellano A1 · <strong>Capítulo 10: El vector de la comunicación</strong></p>
+    <div class="progress mt-3">
+      <div id="barraProgreso" class="progress-bar progreso-barra bg-warning" style="width:0%">0%</div>
+    </div>
+  </div>
+
+  <!-- MENÚ -->
+  <div id="menu" class="row g-3 mb-4">
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('lectura')">📖 Leer el texto</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('vocabulario')">🔤 Vocabulario</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('literal')">✅ Comprensión literal</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('inferencial')">🧠 Inferencial</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('compuestas')">🔗 Oraciones compuestas</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('escritura')">✍️ Producción escrita</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('escucha')">🎧 Escucha y repite</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-success w-100 menu-btn" onclick="mostrar('reto')">🏆 Reto final</button></div>
+  </div>
+
+  <!-- SECCIONES -->
+  <div id="secciones">
+
+    <!-- LECTURA -->
+    <div id="sec-lectura" class="card p-4 mb-4 d-none">
+      <h2 class="h5">📖 Lee el texto</h2>
+      <p class="texto-lectura">
+        La nave Retorica+ salió de Ginebra. En la pantalla apareció una nueva coordenada: Praga, 1929 / Estados Unidos, 1960. Roman Jakobson.
+      </p>
+      <p class="texto-lectura">
+        —¿Jakobson? —dijo el profesor—. ¿Otro lingüista?
+      </p>
+      <p class="texto-lectura">
+        —Otro, pero distinto —respondió Amazonas Vector—. Saussure nos dio el signo. Chomsky nos dio la estructura profunda. Jakobson nos da la función. Y la función es lo que conecta la gramática con la vida. Sin función, la oración compuesta es un ejercicio. Con función, es una herramienta.
+      </p>
+      <p class="texto-lectura">
+        —¿Y cuáles son las funciones?
+      </p>
+      <p class="texto-lectura">
+        —Seis. Referencial, emotiva, conativa, fática, metalingüística y poética. Cada una corresponde a un elemento de la comunicación: el contexto, el emisor, el receptor, el canal, el código y el mensaje.
+      </p>
+      <p class="texto-lectura">
+        La nave llegó a un despacho con libros. Había un hombre que escribía en una máquina de escribir.
+      </p>
+      <p class="texto-lectura">
+        —Ese es Jakobson —dijo el robot—. El que dijo que la poética es una función, no un adorno. El que dijo que la comunicación no es solo transmitir información: es establecer relaciones.
+      </p>
+      <p class="texto-lectura">
+        El profesor bajó de la nave. Jakobson levantó la vista.
+      </p>
+      <p class="texto-lectura">
+        —¿Usted es el que corrige oraciones compuestas? —preguntó.
+      </p>
+      <p class="texto-lectura">
+        —Sí.
+      </p>
+      <p class="texto-lectura">
+        —Entonces corríjame esta.
+      </p>
+      <p class="texto-lectura fst-italic">
+        Si el mensaje se dirige al contexto, entonces la función es referencial; si se dirige al emisor, entonces es emotiva; si se dirige al receptor, entonces es conativa; si se dirige al canal, entonces es fática; si se dirige al código, entonces es metalingüística; y si se dirige al mensaje, entonces es poética.
+      </p>
+      <p class="texto-lectura">
+        El profesor la leyó dos veces. Luego miró al robot.
+      </p>
+      <p class="texto-lectura">
+        —¿Qué ves?
+      </p>
+      <p class="texto-lectura">
+        —Veo seis condicionales encadenadas. Cada una establece una función. Se aproxima a la completitud. Pero se aleja de la oralidad.
+      </p>
+      <p class="texto-lectura">
+        —¿Y qué le falta?
+      </p>
+      <p class="texto-lectura">
+        —La oralidad. Jakobson dice que la lengua tiene seis funciones. Y tiene razón. Pero la función no es solo estructura: es también vida. La función referencial no es solo informar: es nombrar. La función emotiva no es solo expresar: es vivir. La función conativa no es solo persuadir: es actuar. La función fática no es solo establecer contacto: es crear comunidad. La función metalingüística no es solo explicar: es dudar. La función poética no es solo embellecer: es crear mundo.
+      </p>
+      <p class="texto-lectura">
+        Jakobson se quedó callado. Luego sonrió. Fue una sonrisa extraña.
+      </p>
+      <p class="texto-lectura">
+        —Yo no quiero separar las funciones —dijo—. Quiero entenderlas. Si entiendo las funciones, entonces puedo entender cada lengua. Y si entiendo cada lengua, entonces puedo educar sin destruir.
+      </p>
+      <p class="texto-lectura">
+        —Pero si la máquina entiende solo las funciones, entonces educa sin entender cada lengua. Y si educa sin entender cada lengua, entonces educa en una sola función. Y si educa en una sola función, entonces destruye la diversidad.
+      </p>
+      <p class="texto-lectura">
+        —Entonces la máquina tiene que entender las dos cosas: la función y la vida. La estructura y la oralidad. La norma y la puerta.
+      </p>
+      <p class="texto-lectura">
+        —Eso es —dijo el profesor—. Eso es Jakobson. No el que dice que la lengua tiene seis funciones. El que dice que la lengua tiene seis funciones y una vida.
+      </p>
+      <p class="texto-lectura">
+        Jakobson cerró la hoja mecanografiada. Luego la abrió de nuevo.
+      </p>
+      <p class="texto-lectura">
+        —Ahora váyase —dijo—. Pero antes de irse, llévese esta oración: <em>aunque las funciones sean seis, si no se usan para comunicar vida, entonces no son funciones: son etiquetas</em>.
+      </p>
+      <p class="texto-muted mb-0"><small>360 palabras · 4-5 minutos de lectura</small></p>
+      <button class="btn btn-primary mt-3" onclick="marcarHecho('lectura')">✔ He leído el texto</button>
+    </div>
+
+    <!-- VOCABULARIO -->
+    <div id="sec-vocabulario" class="card p-4 mb-4 d-none">
+      <h2 class="h5">🔤 Vocabulario clave</h2>
+      <p class="text-muted">Toca cada palabra para ver su definición.</p>
+      <div class="list-group">
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>comunicación</strong> — intercambio de información<div class="def d-none mt-1 text-primary">Ejemplo: La comunicación no es solo transmitir información.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>función</strong> — papel de algo<div class="def d-none mt-1 text-primary">Ejemplo: La función conecta la gramática con la vida.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>referencial</strong> — que informa sobre el contexto<div class="def d-none mt-1 text-primary">Ejemplo: La función referencial informa.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>emotiva</strong> — que expresa emociones<div class="def d-none mt-1 text-primary">Ejemplo: La función emotiva expresa.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>conativa</strong> — que persuade al receptor<div class="def d-none mt-1 text-primary">Ejemplo: La función conativa persuade.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>fática</strong> — que establece contacto<div class="def d-none mt-1 text-primary">Ejemplo: La función fática establece contacto.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>metalingüística</strong> — que explica el código<div class="def d-none mt-1 text-primary">Ejemplo: La función metalingüística explica.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>poética</strong> — que crea belleza<div class="def d-none mt-1 text-primary">Ejemplo: La función poética crea mundo.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>emisor</strong> — quien envía el mensaje<div class="def d-none mt-1 text-primary">Ejemplo: Si se dirige al emisor, es emotiva.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>receptor</strong> — quien recibe el mensaje<div class="def d-none mt-1 text-primary">Ejemplo: Si se dirige al receptor, es conativa.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>canal</strong> — medio de comunicación<div class="def d-none mt-1 text-primary">Ejemplo: Si se dirige al canal, es fática.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>código</strong> — sistema de signos<div class="def d-none mt-1 text-primary">Ejemplo: Si se dirige al código, es metalingüística.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>mensaje</strong> — contenido que se envía<div class="def d-none mt-1 text-primary">Ejemplo: Si se dirige al mensaje, es poética.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>etiqueta</strong> — nombre que se pone a algo<div class="def d-none mt-1 text-primary">Ejemplo: Si no se usan para comunicar vida, son etiquetas.</div></div>
+      </div>
+      <button class="btn btn-primary mt-3" onclick="marcarHecho('vocabulario')">✔ He estudiado el vocabulario</button>
+    </div>
+
+    <!-- COMPRENSIÓN LITERAL -->
+    <div id="sec-literal" class="card p-4 mb-4 d-none">
+      <h2 class="h5">✅ Comprensión literal</h2>
+      <div id="preguntasLiteral"></div>
+      <button class="btn btn-primary mt-2" onclick="corregir('literal')">Corregir</button>
+      <div id="res-literal" class="mt-3"></div>
+    </div>
+
+    <!-- INFERENCIAL -->
+    <div id="sec-inferencial" class="card p-4 mb-4 d-none">
+      <h2 class="h5">🧠 Comprensión inferencial</h2>
+      <div id="preguntasInferencial"></div>
+      <button class="btn btn-primary mt-2" onclick="corregir('inferencial')">Corregir</button>
+      <div id="res-inferencial" class="mt-3"></div>
+    </div>
+
+    <!-- ORACIONES COMPUESTAS -->
+    <div id="sec-compuestas" class="card p-4 mb-4 d-none">
+      <h2 class="h5">🔗 Oraciones compuestas</h2>
+      <div id="preguntasCompuestas"></div>
+      <button class="btn btn-primary mt-2" onclick="corregir('compuestas')">Corregir</button>
+      <div id="res-compuestas" class="mt-3"></div>
+    </div>
+
+    <!-- ESCRITURA -->
+    <div id="sec-escritura" class="card p-4 mb-4 d-none">
+      <h2 class="h5">✍️ Producción escrita</h2>
+      <p>Escribe 30-50 palabras sobre el texto. Usa al menos: <strong>Jakobson, función, aunque, porque</strong>.</p>
+      <textarea id="textoEscritura" class="form-control" rows="5" placeholder="Escribe aquí..."></textarea>
+      <button class="btn btn-primary mt-2" onclick="corregirEscritura()">Evaluar</button>
+      <div id="res-escritura" class="mt-3"></div>
+    </div>
+
+    <!-- ESCUCHA -->
+    <div id="sec-escucha" class="card p-4 mb-4 d-none">
+      <h2 class="h5">🎧 Escucha y repite</h2>
+      <p class="text-muted">Pulsa 🔊 para oír la frase.</p>
+      <ul class="list-group">
+        <li class="list-group-item d-flex justify-content-between align-items-center">Ese es Jakobson. Dijo que la lengua tiene seis funciones.<button class="btn btn-sm btn-outline-primary" onclick="hablar('Ese es Jakobson. Dijo que la lengua tiene seis funciones.')">🔊</button></li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">La función conecta la gramática con la vida.<button class="btn btn-sm btn-outline-primary" onclick="hablar('La función conecta la gramática con la vida.')">🔊</button></li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">Las seis funciones son: referencial, emotiva, conativa, fática, metalingüística y poética.<button class="btn btn-sm btn-outline-primary" onclick="hablar('Las seis funciones son: referencial, emotiva, conativa, fática, metalingüística y poética.')">🔊</button></li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">La comunicación no es solo transmitir información: es establecer relaciones.<button class="btn btn-sm btn-outline-primary" onclick="hablar('La comunicación no es solo transmitir información: es establecer relaciones.')">🔊</button></li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">Aunque las funciones sean seis, si no se usan para comunicar vida, son etiquetas.<button class="btn btn-sm btn-outline-primary" onclick="hablar('Aunque las funciones sean seis, si no se usan para comunicar vida, son etiquetas.')">🔊</button></li>
+      </ul>
+      <button class="btn btn-primary mt-3" onclick="marcarHecho('escucha')">✔ He escuchado y repetido</button>
+    </div>
+
+    <!-- RETO FINAL -->
+    <div id="sec-reto" class="card p-4 mb-4 d-none">
+      <h2 class="h5">🏆 Reto final</h2>
+      <p>Completa todas las secciones para desbloquear la insignia <strong>Mensajero de las Seis Funciones</strong> 💬.</p>
+      <ul id="listaReto" class="list-group mb-3"></ul>
+      <button class="btn btn-success" onclick="comprobarReto()">Comprobar reto</button>
+      <div id="res-reto" class="mt-3"></div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER + EXPORT/IMPORT -->
+  <footer class="text-center text-muted small mt-4">
+    Retorica+ Lee · A1 · Capítulo 10 ·
+    <button class="btn btn-link btn-sm p-0" onclick="exportarJSON()">💾 Exportar progreso</button> ·
+    <button class="btn btn-link btn-sm p-0" onclick="document.getElementById('fileImport').click()">📂 Importar</button> ·
+    <button class="btn btn-link btn-sm p-0" onclick="reiniciar()">🔄 Reiniciar</button>
+    <input type="file" id="fileImport" accept="application/json" class="d-none" onchange="importarJSON(event)">
+  </footer>
+</div>
+
+<script>
+/* ====== ESTADO Y PROGRESO ====== */
+const CLAVE = 'retorica_lee_cap10';
+let estado = JSON.parse(localStorage.getItem(CLAVE)) || {hechos:{}, literal:null, inferencial:null, compuestas:null, escritura:null};
+
+function guardar(){ localStorage.setItem(CLAVE, JSON.stringify(estado)); actualizarProgreso(); }
+function marcarHecho(id){ estado.hechos[id]=true; guardar(); alert('✔ Sección marcada como completada'); }
+
+function actualizarProgreso(){
+  const total = 8;
+  const hechos = Object.keys(estado.hechos).filter(k=>estado.hechos[k]).length
+    + (estado.literal?.ok?1:0) + (estado.inferencial?.ok?1:0)
+    + (estado.compuestas?.ok?1:0) + (estado.escritura?.ok?1:0);
+  const pct = Math.min(100, Math.round(hechos/total*100));
+  const barra = document.getElementById('barraProgreso');
+  barra.style.width = pct+'%';
+  barra.textContent = pct+'%';
+}
+
+/* ====== NAVEGACIÓN ====== */
+function mostrar(sec){
+  document.querySelectorAll('#secciones > div').forEach(d=>d.classList.add('d-none'));
+  const el = document.getElementById('sec-'+sec);
+  if(el) el.classList.remove('d-none');
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(sec==='reto') pintarReto();
+}
+
+/* ====== VOCABULARIO ====== */
+function toggleDef(el){ el.querySelector('.def').classList.toggle('d-none'); }
+
+/* ====== PREGUNTAS ====== */
+const preguntasLiteral = [
+  {q:'¿A qué ciudad viajó la nave?', op:['A Ginebra','A Praga','A Tartu','A Cambridge'], ok:1},
+  {q:'¿Quién es Jakobson?', op:['Un poeta','Un lingüista','Un robot','Un rey'], ok:1},
+  {q:'¿Cuántas funciones tiene la lengua?', op:['Tres','Cuatro','Seis','Diez'], ok:2},
+  {q:'¿Qué función se dirige al emisor?', op:['Referencial','Emotiva','Conativa','Poética'], ok:1},
+  {q:'¿Qué función se dirige al receptor?', op:['Referencial','Emotiva','Conativa','Fática'], ok:2},
+  {q:'¿Qué le falta a la oración de Jakobson?', op:['Verbos','Oralidad','Sujeto','Comas'], ok:1}
+];
+const preguntasInferencial = [
+  {q:'Jakobson dice que la poética es un adorno.', op:['Verdadero','Falso','No se dice'], ok:1, just:'Pista: "El que dijo que la poética es una función, no un adorno".'},
+  {q:'La comunicación es solo transmitir información.', op:['Verdadero','Falso','No se dice'], ok:1, just:'Pista: "La comunicación no es solo transmitir información: es establecer relaciones".'},
+  {q:'La función referencial no es solo informar: es nombrar.', op:['Verdadero','Falso','No se dice'], ok:0, just:'Pista: "La función referencial no es solo informar: es nombrar".'},
+  {q:'Si la máquina entiende solo las funciones, conserva la diversidad.', op:['Verdadero','Falso','No se dice'], ok:1, just:'Pista: "Si educa en una sola función, entonces destruye la diversidad".'}
+];
+const preguntasCompuestas = [
+  {q:'Une con "y": La nave salió de Ginebra. Apareció una nueva coordenada.', op:['La nave salió de Ginebra y apareció una nueva coordenada.','La nave salió de Ginebra pero apareció una nueva coordenada.','La nave salió de Ginebra porque apareció una nueva coordenada.'], ok:0},
+  {q:'Une con "pero": Saussure dio el signo. Jakobson da la función.', op:['Saussure dio el signo y Jakobson da la función.','Saussure dio el signo, pero Jakobson da la función.','Saussure dio el signo porque Jakobson da la función.'], ok:1},
+  {q:'Une con "porque": La máquina destruye la diversidad. Educa en una sola función.', op:['La máquina destruye la diversidad porque educa en una sola función.','La máquina destruye la diversidad pero educa en una sola función.','La máquina destruye la diversidad y educa en una sola función.'], ok:0},
+  {q:'Elige el conector: La comunicación no es solo transmitir información, ___ establecer relaciones.', op:['y','sino','porque','aunque'], ok:1},
+  {q:'Elige el conector: ___ las funciones sean seis, si no se usan para comunicar vida, son etiquetas.', op:['Porque','Aunque','Pero','Y'], ok:1}
+];
+
+function pintarPreguntas(id, lista){
+  const cont = document.getElementById('preguntas'+id.charAt(0).toUpperCase()+id.slice(1));
+  cont.innerHTML = lista.map((p,i)=>`
+    <div class="mb-3 p-2 border rounded" id="p-${id}-${i}">
+      <p class="fw-bold mb-2">${i+1}. ${p.q}</p>
+      ${p.op.map((o,j)=>`<div class="form-check"><input class="form-check-input opcion" type="radio" name="${id}-${i}" value="${j}" id="${id}-${i}-${j}"><label class="form-check-label" for="${id}-${i}-${j}">${o}</label></div>`).join('')}
+      ${p.just?`<small class="text-muted">${p.just}</small>`:''}
+    </div>`).join('');
+}
+pintarPreguntas('literal', preguntasLiteral);
+pintarPreguntas('inferencial', preguntasInferencial);
+pintarPreguntas('compuestas', preguntasCompuestas);
+
+function corregir(id){
+  const lista = id==='literal'?preguntasLiteral : id==='inferencial'?preguntasInferencial : preguntasCompuestas;
+  let aciertos=0;
+  lista.forEach((p,i)=>{
+    const sel = document.querySelector(`input[name="${id}-${i}"]:checked`);
+    const div = document.getElementById(`p-${id}-${i}`);
+    div.classList.remove('correcto','incorrecto');
+    if(sel && +sel.value===p.ok){ div.classList.add('correcto'); aciertos++; }
+    else { div.classList.add('incorrecto'); }
+  });
+  const ok = aciertos===lista.length;
+  estado[id] = {aciertos, total:lista.length, ok};
+  guardar();
+  document.getElementById('res-'+id).innerHTML = `<div class="alert ${ok?'alert-success':'alert-warning'}">Aciertos: <strong>${aciertos}/${lista.length}</strong> ${ok?'🎉 ¡Perfecto!':'Revisa las respuestas marcadas en rojo.'}</div>`;
+}
+
+/* ====== ESCRITURA ====== */
+function corregirEscritura(){
+  const txt = document.getElementById('textoEscritura').value.trim();
+  const palabras = txt.split(/\s+/).filter(Boolean);
+  const req = ['jakobson','función','aunque','porque'];
+  const faltan = req.filter(r=>!txt.toLowerCase().includes(r));
+  const ok = palabras.length>=30 && faltan.length===0;
+  estado.escritura = {ok, palabras:palabras.length, faltan};
+  guardar();
+  document.getElementById('res-escritura').innerHTML = `<div class="alert ${ok?'alert-success':'alert-warning'}">
+    Palabras: <strong>${palabras.length}</strong> (mínimo 30)<br>
+    ${faltan.length? 'Faltan: <strong>'+faltan.join(', ')+'</strong>' : '✔ Usaste todas las palabras requeridas.'}
+  </div>`;
+}
+
+/* ====== AUDIO ====== */
+function hablar(t){
+  if(!('speechSynthesis' in window)){ alert('Tu navegador no soporta audio.'); return; }
+  const u = new SpeechSynthesisUtterance(t);
+  u.lang = 'es-ES'; u.rate = .9;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+
+/* ====== RETO ====== */
+function pintarReto(){
+  const items = [
+    ['lectura','📖 Leer el texto', estado.hechos.lectura],
+    ['vocabulario','🔤 Estudiar vocabulario', estado.hechos.vocabulario],
+    ['literal','✅ Comprensión literal', estado.literal?.ok],
+    ['inferencial','🧠 Inferencial', estado.inferencial?.ok],
+    ['compuestas','🔗 Oraciones compuestas', estado.compuestas?.ok],
+    ['escritura','✍️ Producción escrita', estado.escritura?.ok],
+    ['escucha','🎧 Escucha y repite', estado.hechos.escucha]
+  ];
+  document.getElementById('listaReto').innerHTML = items.map(([id,txt,ok])=>
+    `<li class="list-group-item d-flex justify-content-between">${txt}<span>${ok?'✅':'⬜'}</span></li>`).join('');
+}
+function comprobarReto(){
+  const items = [estado.hechos.lectura, estado.hechos.vocabulario, estado.literal?.ok, estado.inferencial?.ok, estado.compuestas?.ok, estado.escritura?.ok, estado.hechos.escucha];
+  const ok = items.every(Boolean);
+  document.getElementById('res-reto').innerHTML = ok
+    ? `<div class="alert alert-success">🏆 ¡Insignia desbloqueada: <strong>Mensajero de las Seis Funciones</strong> 💬!<br>Has completado el Capítulo 10.</div>`
+    : `<div class="alert alert-warning">Todavía falta alguna sección. Revisa la lista.</div>`;
+}
+
+/* ====== TEMA OSCURO ====== */
+function toggleTema(){
+  document.body.classList.toggle('oscuro');
+  const oscuro = document.body.classList.contains('oscuro');
+  document.getElementById('btnTema').textContent = oscuro ? '☀️ Modo claro' : '🌙 Modo oscuro';
+  localStorage.setItem(CLAVE+'_tema', oscuro ? 'oscuro' : 'claro');
+}
+(function(){
+  const t = localStorage.getItem(CLAVE+'_tema');
+  if(t==='oscuro'){ document.body.classList.add('oscuro'); document.getElementById('btnTema').textContent='☀️ Modo claro'; }
+})();
+
+/* ====== EXPORTAR / IMPORTAR JSON ====== */
+function exportarJSON(){
+  const data = {capitulo:10, clave:CLAVE, estado, exportado:new Date().toISOString()};
+  const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'retorica_lee_cap10_progreso.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function importarJSON(ev){
+  const file = ev.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e=>{
+    try{
+      const data = JSON.parse(e.target.result);
+      if(!data.estado) throw new Error('Formato inválido');
+      estado = data.estado;
+      guardar();
+      alert('✔ Progreso importado correctamente.');
+    }catch(err){ alert('❌ Error al importar: '+err.message); }
+  };
+  reader.readAsText(file);
+}
+
+/* ====== REINICIAR ====== */
+function reiniciar(){
+  if(confirm('¿Reiniciar todo el progreso?')){
+    localStorage.removeItem(CLAVE);
+    estado = {hechos:{}, literal:null, inferencial:null, compuestas:null, escritura:null};
+    actualizarProgreso();
+    document.querySelectorAll('.alert').forEach(a=>a.remove());
+    document.querySelectorAll('.correcto,.incorrecto').forEach(d=>d.classList.remove('correcto','incorrecto'));
+    document.getElementById('textoEscritura').value='';
+  }
+}
+
+actualizarProgreso();
+</script>
+</body>
+</html>

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retorica+ Lee · Capítulo 11 · Castellano A1</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  body{background:#f4f6fb;font-family:system-ui,Segoe UI,Roboto,sans-serif;transition:background .3s,color .3s}
+  body.oscuro{background:#0f172a;color:#e2e8f0}
+  body.oscuro .card{background:#1e293b;color:#e2e8f0}
+  body.oscuro .list-group-item{background:#1e293b;color:#e2e8f0;border-color:#334155}
+  body.oscuro .vocab-item:hover{background:#334155}
+  body.oscuro .text-muted{color:#94a3b8!important}
+  body.oscuro .btn-outline-primary{color:#93c5fd;border-color:#93c5fd}
+  body.oscuro .form-check-label{color:#e2e8f0}
+  body.oscuro .form-control{background:#0f172a;color:#e2e8f0;border-color:#334155}
+  .hero{background:linear-gradient(135deg,#1e3a8a,#6d28d9);color:#fff;border-radius:1rem}
+  .card{border:none;border-radius:1rem;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+  .menu-btn{text-align:left;font-weight:600}
+  .correcto{background:#d1fae5!important;border-left:6px solid #10b981}
+  .incorrecto{background:#fee2e2!important;border-left:6px solid #ef4444}
+  body.oscuro .correcto{background:#064e3b!important;color:#d1fae5}
+  body.oscuro .incorrecto{background:#7f1d1d!important;color:#fee2e2}
+  .texto-lectura{font-size:1.15rem;line-height:1.9}
+  .vocab-item{cursor:pointer;transition:.2s}
+  .vocab-item:hover{background:#eef2ff}
+  .progreso-barra{height:1.2rem;font-size:.75rem}
+  .tema-btn{position:fixed;top:1rem;right:1rem;z-index:1000}
+</style>
+</head>
+<body>
+
+<button class="btn btn-sm btn-outline-secondary tema-btn" onclick="toggleTema()" id="btnTema">🌙 Modo oscuro</button>
+
+<div class="container py-4">
+
+  <!-- HERO -->
+  <div class="hero p-4 mb-4">
+    <h1 class="h3 mb-1">🚀 Retorica+ Lee</h1>
+    <p class="mb-0">Castellano A1 · <strong>Capítulo 11: El vector de la semiosis</strong></p>
+    <div class="progress mt-3">
+      <div id="barraProgreso" class="progress-bar progreso-barra bg-warning" style="width:0%">0%</div>
+    </div>
+  </div>
+
+  <!-- MENÚ -->
+  <div id="menu" class="row g-3 mb-4">
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('lectura')">📖 Leer el texto</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('vocabulario')">🔤 Vocabulario</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('literal')">✅ Comprensión literal</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('inferencial')">🧠 Inferencial</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('compuestas')">🔗 Oraciones compuestas</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('escritura')">✍️ Producción escrita</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('escucha')">🎧 Escucha y repite</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-success w-100 menu-btn" onclick="mostrar('reto')">🏆 Reto final</button></div>
+  </div>
+
+  <!-- SECCIONES -->
+  <div id="secciones">
+
+    <!-- LECTURA -->
+    <div id="sec-lectura" class="card p-4 mb-4 d-none">
+      <h2 class="h5">📖 Lee el texto</h2>
+      <p class="texto-lectura">
+        La nave Retorica+ salió de Praga. En la pantalla apareció una nueva coordenada: Estados Unidos, 1867-1914. Charles Sanders Peirce.
+      </p>
+      <p class="texto-lectura">
+        —¿Peirce? —dijo el profesor—. ¿Otro teórico del signo? ¿No habíamos dejado a Saussure en Ginebra?
+      </p>
+      <p class="texto-lectura">
+        —Saussure nos dio el signo como relación entre significante y significado —respondió Amazonas Vector—. Peirce nos da algo más amplio: el signo como proceso. La semiosis. Un signo no es una cosa: es una relación entre un representamen, un objeto y un interpretante. Y el interpretante se convierte en nuevo signo, que genera nuevo interpretante, y así infinitamente.
+      </p>
+      <p class="texto-lectura">
+        —¿Y qué tiene que ver con el español?
+      </p>
+      <p class="texto-lectura">
+        —Todo. Las Glosas son signos que generan interpretantes. El román paladino de Berceo es un signo que genera interpretantes. La norma de Nebrija es un signo que genera interpretantes. La ironía de Cervantes es un signo que genera interpretantes. Todo el viaje ha sido una semiosis.
+      </p>
+      <p class="texto-lectura">
+        La nave llegó a una casa de campo en Pensilvania. Había un hombre que escribía en un cuaderno. Sobre la mesa había un icono, un índice y un símbolo.
+      </p>
+      <p class="texto-lectura">
+        —Ese es Peirce —dijo el robot—. El que dijo que el signo es una relación triádica. El que dijo que la semiosis es infinita. El que dijo que el pensamiento es signo y que el signo es pensamiento.
+      </p>
+      <p class="texto-lectura">
+        El profesor bajó de la nave. Peirce levantó la vista.
+      </p>
+      <p class="texto-lectura">
+        —¿Usted es el que corrige oraciones compuestas? —preguntó.
+      </p>
+      <p class="texto-lectura">
+        —Sí.
+      </p>
+      <p class="texto-lectura">
+        —Entonces corríjame esta.
+      </p>
+      <p class="texto-lectura fst-italic">
+        Un signo es un representamen que, para alguien, representa un objeto en algún aspecto; aunque el objeto no se agote en el signo, si el signo genera un interpretante, entonces la semiosis continúa.
+      </p>
+      <p class="texto-lectura">
+        El profesor la leyó dos veces. Luego miró al robot.
+      </p>
+      <p class="texto-lectura">
+        —¿Qué ves?
+      </p>
+      <p class="texto-lectura">
+        —Veo una oración compuesta con una relativa explicativa, una concesiva y una condicional. Se aproxima a la procesualidad. Pero se aleja de la oralidad.
+      </p>
+      <p class="texto-lectura">
+        —¿Y qué le falta?
+      </p>
+      <p class="texto-lectura">
+        —La oralidad. Peirce dice que el signo es una relación triádica. Y tiene razón. Pero la relación triádica no es solo estructura: es también vida. El representamen no es solo una forma: es una voz. El objeto no es solo un referente: es un mundo. El interpretante no es solo un concepto: es un oyente. Si la máquina del año 3000 entiende el signo solo como estructura, entonces educará con estructuras. Y las estructuras no educan: ordenan.
+      </p>
+      <p class="texto-lectura">
+        Peirce se quedó callado. Luego sonrió. Fue una sonrisa extraña.
+      </p>
+      <p class="texto-lectura">
+        —Yo no quiero ordenar —dijo—. Quiero entender. Si entiendo la semiosis, entonces puedo entender cada signo. Y si entiendo cada signo, entonces puedo educar sin destruir.
+      </p>
+      <p class="texto-lectura">
+        —Pero si la máquina entiende solo la semiosis, entonces educa sin entender cada signo. Y si educa sin entender cada signo, entonces educa en un solo signo. Y si educa en un solo signo, entonces destruye la diversidad.
+      </p>
+      <p class="texto-lectura">
+        —Entonces la máquina tiene que entender las dos cosas: la semiosis y la vida. El proceso y la oralidad. La norma y la puerta.
+      </p>
+      <p class="texto-lectura">
+        —Eso es —dijo el profesor—. Eso es Peirce. No el que dice que el signo es una relación triádica. El que dice que el signo es una relación triádica y una vida.
+      </p>
+      <p class="texto-lectura">
+        Peirce cerró el cuaderno. Luego lo abrió de nuevo.
+      </p>
+      <p class="texto-lectura">
+        —Ahora váyase —dijo—. Pero antes de irse, llévese esta oración: <em>aunque el signo sea una relación triádica, si no genera un interpretante vivo, entonces no es signo: es forma muerta</em>.
+      </p>
+      <p class="text-muted mb-0"><small>370 palabras · 4-5 minutos de lectura</small></p>
+      <button class="btn btn-primary mt-3" onclick="marcarHecho('lectura')">✔ He leído el texto</button>
+    </div>
+
+    <!-- VOCABULARIO -->
+    <div id="sec-vocabulario" class="card p-4 mb-4 d-none">
+      <h2 class="h5">🔤 Vocabulario clave</h2>
+      <p class="text-muted">Toca cada palabra para ver su definición.</p>
+      <div class="list-group">
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>semiosis</strong> — proceso de creación de signos<div class="def d-none mt-1 text-primary">Ejemplo: La semiosis es infinita.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>representamen</strong> — la forma del signo<div class="def d-none mt-1 text-primary">Ejemplo: Un signo es un representamen.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>objeto</strong> — lo que el signo representa<div class="def d-none mt-1 text-primary">Ejemplo: El representamen representa un objeto.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>interpretante</strong> — el signo que se genera<div class="def d-none mt-1 text-primary">Ejemplo: El signo genera un interpretante.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>triádica</strong> — de tres partes<div class="def d-none mt-1 text-primary">Ejemplo: El signo es una relación triádica.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>icono</strong> — signo que se parece a lo que representa<div class="def d-none mt-1 text-primary">Ejemplo: Sobre la mesa había un icono.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>índice</strong> — signo que apunta a algo<div class="def d-none mt-1 text-primary">Ejemplo: Sobre la mesa había un índice.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>símbolo</strong> — signo que se relaciona por convención<div class="def d-none mt-1 text-primary">Ejemplo: Sobre la mesa había un símbolo.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>proceso</strong> — cambio continuo<div class="def d-none mt-1 text-primary">Ejemplo: El signo como proceso.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>infinito</strong> — sin fin<div class="def d-none mt-1 text-primary">Ejemplo: La semiosis es infinita.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>relativa explicativa</strong> — oración que añade información<div class="def d-none mt-1 text-primary">Ejemplo: "Que representa un objeto" es relativa explicativa.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>concesiva</strong> — oración que indica dificultad<div class="def d-none mt-1 text-primary">Ejemplo: "Aunque el objeto no se agote en el signo" es concesiva.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>condicional</strong> — oración que indica condición<div class="def d-none mt-1 text-primary">Ejemplo: "Si el signo genera un interpretante, entonces la semiosis continúa".</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>forma muerta</strong> — signo sin vida<div class="def d-none mt-1 text-primary">Ejemplo: Si no genera un interpretante vivo, no es signo: es forma muerta.</div></div>
+      </div>
+      <button class="btn btn-primary mt-3" onclick="marcarHecho('vocabulario')">✔ He estudiado el vocabulario</button>
+    </div>
+
+    <!-- COMPRENSIÓN LITERAL -->
+    <div id="sec-literal" class="card p-4 mb-4 d-none">
+      <h2 class="h5">✅ Comprensión literal</h2>
+      <div id="preguntasLiteral"></div>
+      <button class="btn btn-primary mt-2" onclick="corregir('literal')">Corregir</button>
+      <div id="res-literal" class="mt-3"></div>
+    </div>
+
+    <!-- INFERENCIAL -->
+    <div id="sec-inferencial" class="card p-4 mb-4 d-none">
+      <h2 class="h5">🧠 Comprensión inferencial</h2>
+      <div id="preguntasInferencial"></div>
+      <button class="btn btn-primary mt-2" onclick="corregir('inferencial')">Corregir</button>
+      <div id="res-inferencial" class="mt-3"></div>
+    </div>
+
+    <!-- ORACIONES COMPUESTAS -->
+    <div id="sec-compuestas" class="card p-4 mb-4 d-none">
+      <h2 class="h5">🔗 Oraciones compuestas</h2>
+      <div id="preguntasCompuestas"></div>
+      <button class="btn btn-primary mt-2" onclick="corregir('compuestas')">Corregir</button>
+      <div id="res-compuestas" class="mt-3"></div>
+    </div>
+
+    <!-- ESCRITURA -->
+    <div id="sec-escritura" class="card p-4 mb-4 d-none">
+      <h2 class="h5">✍️ Producción escrita</h2>
+      <p>Escribe 30-50 palabras sobre el texto. Usa al menos: <strong>Peirce, signo, aunque, porque</strong>.</p>
+      <textarea id="textoEscritura" class="form-control" rows="5" placeholder="Escribe aquí..."></textarea>
+      <button class="btn btn-primary mt-2" onclick="corregirEscritura()">Evaluar</button>
+      <div id="res-escritura" class="mt-3"></div>
+    </div>
+
+    <!-- ESCUCHA -->
+    <div id="sec-escucha" class="card p-4 mb-4 d-none">
+      <h2 class="h5">🎧 Escucha y repite</h2>
+      <p class="text-muted">Pulsa 🔊 para oír la frase.</p>
+      <ul class="list-group">
+        <li class="list-group-item d-flex justify-content-between align-items-center">Ese es Peirce. Dijo que el signo es una relación triádica.<button class="btn btn-sm btn-outline-primary" onclick="hablar('Ese es Peirce. Dijo que el signo es una relación triádica.')">🔊</button></li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">La semiosis es infinita.<button class="btn btn-sm btn-outline-primary" onclick="hablar('La semiosis es infinita.')">🔊</button></li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">El pensamiento es signo y el signo es pensamiento.<button class="btn btn-sm btn-outline-primary" onclick="hablar('El pensamiento es signo y el signo es pensamiento.')">🔊</button></li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">El signo no es una cosa: es una relación.<button class="btn btn-sm btn-outline-primary" onclick="hablar('El signo no es una cosa: es una relación.')">🔊</button></li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">Aunque el signo sea una relación triádica, si no genera un interpretante vivo, es forma muerta.<button class="btn btn-sm btn-outline-primary" onclick="hablar('Aunque el signo sea una relación triádica, si no genera un interpretante vivo, es forma muerta.')">🔊</button></li>
+      </ul>
+      <button class="btn btn-primary mt-3" onclick="marcarHecho('escucha')">✔ He escuchado y repetido</button>
+    </div>
+
+    <!-- RETO FINAL -->
+    <div id="sec-reto" class="card p-4 mb-4 d-none">
+      <h2 class="h5">🏆 Reto final</h2>
+      <p>Completa todas las secciones para desbloquear la insignia <strong>Semiotizador Universal</strong> ♾️.</p>
+      <ul id="listaReto" class="list-group mb-3"></ul>
+      <button class="btn btn-success" onclick="comprobarReto()">Comprobar reto</button>
+      <div id="res-reto" class="mt-3"></div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER + EXPORT/IMPORT -->
+  <footer class="text-center text-muted small mt-4">
+    Retorica+ Lee · A1 · Capítulo 11 ·
+    <button class="btn btn-link btn-sm p-0" onclick="exportarJSON()">💾 Exportar progreso</button> ·
+    <button class="btn btn-link btn-sm p-0" onclick="document.getElementById('fileImport').click()">📂 Importar</button> ·
+    <button class="btn btn-link btn-sm p-0" onclick="reiniciar()">🔄 Reiniciar</button>
+    <input type="file" id="fileImport" accept="application/json" class="d-none" onchange="importarJSON(event)">
+  </footer>
+</div>
+
+<script>
+/* ====== ESTADO Y PROGRESO ====== */
+const CLAVE = 'retorica_lee_cap11';
+let estado = JSON.parse(localStorage.getItem(CLAVE)) || {hechos:{}, literal:null, inferencial:null, compuestas:null, escritura:null};
+
+function guardar(){ localStorage.setItem(CLAVE, JSON.stringify(estado)); actualizarProgreso(); }
+function marcarHecho(id){ estado.hechos[id]=true; guardar(); alert('✔ Sección marcada como completada'); }
+
+function actualizarProgreso(){
+  const total = 8;
+  const hechos = Object.keys(estado.hechos).filter(k=>estado.hechos[k]).length
+    + (estado.literal?.ok?1:0) + (estado.inferencial?.ok?1:0)
+    + (estado.compuestas?.ok?1:0) + (estado.escritura?.ok?1:0);
+  const pct = Math.min(100, Math.round(hechos/total*100));
+  const barra = document.getElementById('barraProgreso');
+  barra.style.width = pct+'%';
+  barra.textContent = pct+'%';
+}
+
+/* ====== NAVEGACIÓN ====== */
+function mostrar(sec){
+  document.querySelectorAll('#secciones > div').forEach(d=>d.classList.add('d-none'));
+  const el = document.getElementById('sec-'+sec);
+  if(el) el.classList.remove('d-none');
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(sec==='reto') pintarReto();
+}
+
+/* ====== VOCABULARIO ====== */
+function toggleDef(el){ el.querySelector('.def').classList.toggle('d-none'); }
+
+/* ====== PREGUNTAS ====== */
+const preguntasLiteral = [
+  {q:'¿A dónde viajó la nave?', op:['A Ginebra','A Estados Unidos','A Praga','A Tartu'], ok:1},
+  {q:'¿Quién es Peirce?', op:['Un poeta','Un filósofo y semiótico','Un robot','Un rey'], ok:1},
+  {q:'¿Qué es un signo para Peirce?', op:['Una cosa','Una relación triádica','Un sonido','Un dibujo'], ok:1},
+  {q:'¿Qué es la semiosis?', op:['Un tipo de oración','El proceso de creación de signos','Un idioma','Un libro'], ok:1},
+  {q:'¿Qué tres elementos tiene el signo?', op:['Sujeto, verbo y objeto','Representamen, objeto e interpretante','Forma, color y tamaño','Emisor, receptor y canal'], ok:1},
+  {q:'¿Qué le falta a la oración de Peirce?', op:['Verbos','Oralidad','Sujeto','Comas'], ok:1}
+];
+const preguntasInferencial = [
+  {q:'La semiosis tiene un final.', op:['Verdadero','Falso','No se dice'], ok:1, just:'Pista: "La semiosis es infinita".'},
+  {q:'Peirce dice que el signo es una cosa.', op:['Verdadero','Falso','No se dice'], ok:1, just:'Pista: "Un signo no es una cosa: es una relación".'},
+  {q:'El profesor cree que la relación triádica es solo estructura.', op:['Verdadero','Falso','No se dice'], ok:2, just:'El texto dice que Peirce lo afirma, pero el profesor añade que también es vida.'},
+  {q:'Si el signo no genera un interpretante vivo, no es signo.', op:['Verdadero','Falso','No se dice'], ok:0, just:'Pista: "Si no genera un interpretante vivo, entonces no es signo: es forma muerta".'}
+];
+const preguntasCompuestas = [
+  {q:'Une con "y": La nave salió de Praga. Apareció una nueva coordenada.', op:['La nave salió de Praga y apareció una nueva coordenada.','La nave salió de Praga pero apareció una nueva coordenada.','La nave salió de Praga porque apareció una nueva coordenada.'], ok:0},
+  {q:'Une con "pero": Saussure dio el signo como relación. Peirce da el signo como proceso.', op:['Saussure dio el signo como relación y Peirce da el signo como proceso.','Saussure dio el signo como relación, pero Peirce da el signo como proceso.','Saussure dio el signo como relación porque Peirce da el signo como proceso.'], ok:1},
+  {q:'Une con "porque": La máquina destruye la diversidad. Educa en un solo signo.', op:['La máquina destruye la diversidad porque educa en un solo signo.','La máquina destruye la diversidad pero educa en un solo signo.','La máquina destruye la diversidad y educa en un solo signo.'], ok:0},
+  {q:'Elige el conector: El signo no es una cosa, ___ una relación.', op:['y','sino','porque','aunque'], ok:1},
+  {q:'Elige el conector: ___ el signo sea una relación triádica, si no genera un interpretante vivo, es forma muerta.', op:['Porque','Aunque','Pero','Y'], ok:1}
+];
+
+function pintarPreguntas(id, lista){
+  const cont = document.getElementById('preguntas'+id.charAt(0).toUpperCase()+id.slice(1));
+  cont.innerHTML = lista.map((p,i)=>`
+    <div class="mb-3 p-2 border rounded" id="p-${id}-${i}">
+      <p class="fw-bold mb-2">${i+1}. ${p.q}</p>
+      ${p.op.map((o,j)=>`<div class="form-check"><input class="form-check-input opcion" type="radio" name="${id}-${i}" value="${j}" id="${id}-${i}-${j}"><label class="form-check-label" for="${id}-${i}-${j}">${o}</label></div>`).join('')}
+      ${p.just?`<small class="text-muted">${p.just}</small>`:''}
+    </div>`).join('');
+}
+pintarPreguntas('literal', preguntasLiteral);
+pintarPreguntas('inferencial', preguntasInferencial);
+pintarPreguntas('compuestas', preguntasCompuestas);
+
+function corregir(id){
+  const lista = id==='literal'?preguntasLiteral : id==='inferencial'?preguntasInferencial : preguntasCompuestas;
+  let aciertos=0;
+  lista.forEach((p,i)=>{
+    const sel = document.querySelector(`input[name="${id}-${i}"]:checked`);
+    const div = document.getElementById(`p-${id}-${i}`);
+    div.classList.remove('correcto','incorrecto');
+    if(sel && +sel.value===p.ok){ div.classList.add('correcto'); aciertos++; }
+    else { div.classList.add('incorrecto'); }
+  });
+  const ok = aciertos===lista.length;
+  estado[id] = {aciertos, total:lista.length, ok};
+  guardar();
+  document.getElementById('res-'+id).innerHTML = `<div class="alert ${ok?'alert-success':'alert-warning'}">Aciertos: <strong>${aciertos}/${lista.length}</strong> ${ok?'🎉 ¡Perfecto!':'Revisa las respuestas marcadas en rojo.'}</div>`;
+}
+
+/* ====== ESCRITURA ====== */
+function corregirEscritura(){
+  const txt = document.getElementById('textoEscritura').value.trim();
+  const palabras = txt.split(/\s+/).filter(Boolean);
+  const req = ['peirce','signo','aunque','porque'];
+  const faltan = req.filter(r=>!txt.toLowerCase().includes(r));
+  const ok = palabras.length>=30 && faltan.length===0;
+  estado.escritura = {ok, palabras:palabras.length, faltan};
+  guardar();
+  document.getElementById('res-escritura').innerHTML = `<div class="alert ${ok?'alert-success':'alert-warning'}">
+    Palabras: <strong>${palabras.length}</strong> (mínimo 30)<br>
+    ${faltan.length? 'Faltan: <strong>'+faltan.join(', ')+'</strong>' : '✔ Usaste todas las palabras requeridas.'}
+  </div>`;
+}
+
+/* ====== AUDIO ====== */
+function hablar(t){
+  if(!('speechSynthesis' in window)){ alert('Tu navegador no soporta audio.'); return; }
+  const u = new SpeechSynthesisUtterance(t);
+  u.lang = 'es-ES'; u.rate = .9;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+
+/* ====== RETO ====== */
+function pintarReto(){
+  const items = [
+    ['lectura','📖 Leer el texto', estado.hechos.lectura],
+    ['vocabulario','🔤 Estudiar vocabulario', estado.hechos.vocabulario],
+    ['literal','✅ Comprensión literal', estado.literal?.ok],
+    ['inferencial','🧠 Inferencial', estado.inferencial?.ok],
+    ['compuestas','🔗 Oraciones compuestas', estado.compuestas?.ok],
+    ['escritura','✍️ Producción escrita', estado.escritura?.ok],
+    ['escucha','🎧 Escucha y repite', estado.hechos.escucha]
+  ];
+  document.getElementById('listaReto').innerHTML = items.map(([id,txt,ok])=>
+    `<li class="list-group-item d-flex justify-content-between">${txt}<span>${ok?'✅':'⬜'}</span></li>`).join('');
+}
+function comprobarReto(){
+  const items = [estado.hechos.lectura, estado.hechos.vocabulario, estado.literal?.ok, estado.inferencial?.ok, estado.compuestas?.ok, estado.escritura?.ok, estado.hechos.escucha];
+  const ok = items.every(Boolean);
+  document.getElementById('res-reto').innerHTML = ok
+    ? `<div class="alert alert-success">🏆 ¡Insignia desbloqueada: <strong>Semiotizador Universal</strong> ♾️!<br>Has completado el Capítulo 11.</div>`
+    : `<div class="alert alert-warning">Todavía falta alguna sección. Revisa la lista.</div>`;
+}
+
+/* ====== TEMA OSCURO ====== */
+function toggleTema(){
+  document.body.classList.toggle('oscuro');
+  const oscuro = document.body.classList.contains('oscuro');
+  document.getElementById('btnTema').textContent = oscuro ? '☀️ Modo claro' : '🌙 Modo oscuro';
+  localStorage.setItem(CLAVE+'_tema', oscuro ? 'oscuro' : 'claro');
+}
+(function(){
+  const t = localStorage.getItem(CLAVE+'_tema');
+  if(t==='oscuro'){ document.body.classList.add('oscuro'); document.getElementById('btnTema').textContent='☀️ Modo claro'; }
+})();
+
+/* ====== EXPORTAR / IMPORTAR JSON ====== */
+function exportarJSON(){
+  const data = {capitulo:11, clave:CLAVE, estado, exportado:new Date().toISOString()};
+  const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'retorica_lee_cap11_progreso.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function importarJSON(ev){
+  const file = ev.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e=>{
+    try{
+      const data = JSON.parse(e.target.result);
+      if(!data.estado) throw new Error('Formato inválido');
+      estado = data.estado;
+      guardar();
+      alert('✔ Progreso importado correctamente.');
+    }catch(err){ alert('❌ Error al importar: '+err.message); }
+  };
+  reader.readAsText(file);
+}
+
+/* ====== REINICIAR ====== */
+function reiniciar(){
+  if(confirm('¿Reiniciar todo el progreso?')){
+    localStorage.removeItem(CLAVE);
+    estado = {hechos:{}, literal:null, inferencial:null, compuestas:null, escritura:null};
+    actualizarProgreso();
+    document.querySelectorAll('.alert').forEach(a=>a.remove());
+    document.querySelectorAll('.correcto,.incorrecto').forEach(d=>d.classList.remove('correcto','incorrecto'));
+    document.getElementById('textoEscritura').value='';
+  }
+}
+
+actualizarProgreso();
+</script>
+</body>
+</html>

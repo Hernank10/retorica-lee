@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retorica+ Lee · Capítulo 12 · Castellano A1</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  body{background:#f4f6fb;font-family:system-ui,Segoe UI,Roboto,sans-serif;transition:background .3s,color .3s}
+  body.oscuro{background:#0f172a;color:#e2e8f0}
+  body.oscuro .card{background:#1e293b;color:#e2e8f0}
+  body.oscuro .list-group-item{background:#1e293b;color:#e2e8f0;border-color:#334155}
+  body.oscuro .vocab-item:hover{background:#334155}
+  body.oscuro .text-muted{color:#94a3b8!important}
+  body.oscuro .btn-outline-primary{color:#93c5fd;border-color:#93c5fd}
+  body.oscuro .form-check-label{color:#e2e8f0}
+  body.oscuro .form-control{background:#0f172a;color:#e2e8f0;border-color:#334155}
+  .hero{background:linear-gradient(135deg,#1e3a8a,#6d28d9);color:#fff;border-radius:1rem}
+  .card{border:none;border-radius:1rem;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+  .menu-btn{text-align:left;font-weight:600}
+  .correcto{background:#d1fae5!important;border-left:6px solid #10b981}
+  .incorrecto{background:#fee2e2!important;border-left:6px solid #ef4444}
+  body.oscuro .correcto{background:#064e3b!important;color:#d1fae5}
+  body.oscuro .incorrecto{background:#7f1d1d!important;color:#fee2e2}
+  .texto-lectura{font-size:1.15rem;line-height:1.9}
+  .vocab-item{cursor:pointer;transition:.2s}
+  .vocab-item:hover{background:#eef2ff}
+  .progreso-barra{height:1.2rem;font-size:.75rem}
+  .tema-btn{position:fixed;top:1rem;right:1rem;z-index:1000}
+</style>
+</head>
+<body>
+
+<button class="btn btn-sm btn-outline-secondary tema-btn" onclick="toggleTema()" id="btnTema">🌙 Modo oscuro</button>
+
+<div class="container py-4">
+
+  <!-- HERO -->
+  <div class="hero p-4 mb-4">
+    <h1 class="h3 mb-1">🚀 Retorica+ Lee</h1>
+    <p class="mb-0">Castellano A1 · <strong>Capítulo 12: El vector de la semiosfera</strong></p>
+    <div class="progress mt-3">
+      <div id="barraProgreso" class="progress-bar progreso-barra bg-warning" style="width:0%">0%</div>
+    </div>
+  </div>
+
+  <!-- MENÚ -->
+  <div id="menu" class="row g-3 mb-4">
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('lectura')">📖 Leer el texto</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('vocabulario')">🔤 Vocabulario</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('literal')">✅ Comprensión literal</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('inferencial')">🧠 Inferencial</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('compuestas')">🔗 Oraciones compuestas</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('escritura')">✍️ Producción escrita</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('escucha')">🎧 Escucha y repite</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-success w-100 menu-btn" onclick="mostrar('reto')">🏆 Reto final</button></div>
+  </div>
+
+  <!-- SECCIONES -->
+  <div id="secciones">
+
+    <!-- LECTURA -->
+    <div id="sec-lectura" class="card p-4 mb-4 d-none">
+      <h2 class="h5">📖 Lee el texto</h2>
+      <p class="texto-lectura">
+        La nave Retorica+ salió de Pensilvania. En la pantalla apareció una nueva coordenada: Tartu, Estonia, 1960-1990. Yuri Lotman.
+      </p>
+      <p class="texto-lectura">
+        —¿Lotman? —dijo el profesor—. ¿Otro semiótico?
+      </p>
+      <p class="texto-lectura">
+        —No exactamente —respondió Amazonas Vector—. Peirce nos dio el signo individual. Lotman nos da el espacio donde los signos viven: la semiosfera. Un signo no existe aislado. Existe en un entorno cultural, en una frontera, en un diálogo con otros signos. Y la frontera no es un límite: es un lugar de traducción.
+      </p>
+      <p class="texto-lectura">
+        —¿Y qué tiene que ver con el español?
+      </p>
+      <p class="texto-lectura">
+        —Todo. Las Glosas están en una frontera: latín y romance, escrito y oral. Berceo está en una frontera: clérigo y pueblo. Nebrija está en una frontera: norma y uso. Cervantes está en una frontera: locura y cordura. Todo el viaje ha sido una semiosfera.
+      </p>
+      <p class="texto-lectura">
+        La nave llegó a una ciudad pequeña y ordenada. Había un río, una universidad y un hombre que caminaba hacia un aula con un libro bajo el brazo.
+      </p>
+      <p class="texto-lectura">
+        —Ese es Lotman —dijo el robot—. El que dijo que la cultura es un sistema de signos. El que dijo que la semiosfera es el espacio donde los signos viven. El que dijo que la frontera es el lugar donde la traducción ocurre.
+      </p>
+      <p class="texto-lectura">
+        El profesor bajó de la nave. Lotman levantó la vista.
+      </p>
+      <p class="texto-lectura">
+        —¿Usted es el que corrige oraciones compuestas? —preguntó.
+      </p>
+      <p class="texto-lectura">
+        —Sí.
+      </p>
+      <p class="texto-lectura">
+        —Entonces corríjame esta.
+      </p>
+      <p class="texto-lectura fst-italic">
+        La semiosfera es el espacio semiótico fuera del cual no puede existir ninguna semiosis; aunque los signos se traduzcan de una cultura a otra, si la frontera se conserva, entonces la semiosfera sigue siendo viva.
+      </p>
+      <p class="texto-lectura">
+        El profesor la leyó dos veces. Luego miró al robot.
+      </p>
+      <p class="texto-lectura">
+        —¿Qué ves?
+      </p>
+      <p class="texto-lectura">
+        —Veo una oración compuesta con una relativa explicativa, una concesiva y una condicional. Se aproxima a la culturalidad. Pero se aleja de la oralidad.
+      </p>
+      <p class="texto-lectura">
+        —¿Y qué le falta?
+      </p>
+      <p class="texto-lectura">
+        —La oralidad. Lotman dice que la semiosfera es el espacio donde los signos viven. Y tiene razón. Pero la semiosfera no es solo estructura: es también vida. La frontera no es solo un límite: es una puerta. La traducción no es solo un proceso: es un acto de amor. Si la máquina del año 3000 entiende la semiosfera solo como estructura, entonces educará con estructuras. Y las estructuras no educan: ordenan.
+      </p>
+      <p class="texto-lectura">
+        Lotman se quedó callado. Luego sonrió. Fue una sonrisa extraña.
+      </p>
+      <p class="texto-lectura">
+        —Yo no quiero ordenar —dijo—. Quiero entender. Si entiendo la semiosfera, entonces puedo entender cada cultura. Y si entiendo cada cultura, entonces puedo educar sin destruir.
+      </p>
+      <p class="texto-lectura">
+        —Pero si la máquina entiende solo la semiosfera, entonces educa sin entender cada cultura. Y si educa sin entender cada cultura, entonces educa en una sola cultura. Y si educa en una sola cultura, entonces destruye la diversidad.
+      </p>
+      <p class="texto-lectura">
+        —Entonces la máquina tiene que entender las dos cosas: la semiosfera y la vida. La frontera y la oralidad. La norma y la puerta.
+      </p>
+      <p class="texto-lectura">
+        —Eso es —dijo el profesor—. Eso es Lotman. No el que dice que la semiosfera es un espacio. El que dice que la semiosfera es un espacio y una vida.
+      </p>
+      <p class="texto-lectura">
+        Lotman cerró el libro. Luego lo abrió de nuevo.
+      </p>
+      <p class="texto-lectura">
+        —Ahora váyase —dijo—. Pero antes de irse, llévese esta oración: <em>aunque la semiosfera se construya con signos, si no hay frontera que traduzca, entonces no hay cultura: hay cárcel</em>.
+      </p>
+      <p class="texto-muted mb-0"><small>370 palabras · 4-5 minutos de lectura</small></p>
+      <button class="btn btn-primary mt-3" onclick="marcarHecho('lectura')">✔ He leído el texto</button>
+    </div>
+
+    <!-- VOCABULARIO -->
+    <div id="sec-vocabulario" class="card p-4 mb-4 d-none">
+      <h2 class="h5">🔤 Vocabulario clave</h2>
+      <p class="text-muted">Toca cada palabra para ver su definición.</p>
+      <div class="list-group">
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>semiosfera</strong> — espacio donde viven los signos<div class="def d-none mt-1 text-primary">Ejemplo: La semiosfera es el espacio de los signos.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>frontera</strong> — límite entre dos cosas<div class="def d-none mt-1 text-primary">Ejemplo: La frontera es un lugar de traducción.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>traducción</strong> — pasar de una lengua a otra<div class="def d-none mt-1 text-primary">Ejemplo: La traducción ocurre en la frontera.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>cultura</strong> — conjunto de costumbres y saberes<div class="def d-none mt-1 text-primary">Ejemplo: La cultura es un sistema de signos.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>entorno</strong> — lo que rodea a algo<div class="def d-none mt-1 text-primary">Ejemplo: Un signo existe en un entorno cultural.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>aislado</strong> — solo, sin compañía<div class="def d-none mt-1 text-primary">Ejemplo: Un signo no existe aislado.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>diálogo</strong> — conversación entre dos o más<div class="def d-none mt-1 text-primary">Ejemplo: Un signo existe en diálogo con otros signos.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>límite</strong> — borde de algo<div class="def d-none mt-1 text-primary">Ejemplo: La frontera no es un límite.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>clérigo</strong> — hombre de la iglesia<div class="def d-none mt-1 text-primary">Ejemplo: Berceo está en una frontera: clérigo y pueblo.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>norma</strong> — regla que ordena<div class="def d-none mt-1 text-primary">Ejemplo: Nebrija está en una frontera: norma y uso.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>cordura</strong> — buen juicio<div class="def d-none mt-1 text-primary">Ejemplo: Cervantes está en una frontera: locura y cordura.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>relativa explicativa</strong> — oración que añade información<div class="def d-none mt-1 text-primary">Ejemplo: "Fuera del cual no puede existir ninguna semiosis" es relativa explicativa.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>concesiva</strong> — oración que indica dificultad<div class="def d-none mt-1 text-primary">Ejemplo: "Aunque los signos se traduzcan" es concesiva.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>cárcel</strong> — lugar donde se encierra a los presos<div class="def d-none mt-1 text-primary">Ejemplo: Si no hay frontera que traduzca, no hay cultura: hay cárcel.</div></div>
+      </div>
+      <button class="btn btn-primary mt-3" onclick="marcarHecho('vocabulario')">✔ He estudiado el vocabulario</button>
+    </div>
+
+    <!-- COMPRENSIÓN LITERAL -->
+    <div id="sec-literal" class="card p-4 mb-4 d-none">
+      <h2 class="h5">✅ Comprensión literal</h2>
+      <div id="preguntasLiteral"></div>
+      <button class="btn btn-primary mt-2" onclick="corregir('literal')">Corregir</button>
+      <div id="res-literal" class="mt-3"></div>
+    </div>
+
+    <!-- INFERENCIAL -->
+    <div id="sec-inferencial" class="card p-4 mb-4 d-none">
+      <h2 class="h5">🧠 Comprensión inferencial</h2>
+      <div id="preguntasInferencial"></div>
+      <button class="btn btn-primary mt-2" onclick="corregir('inferencial')">Corregir</button>
+      <div id="res-inferencial" class="mt-3"></div>
+    </div>
+
+    <!-- ORACIONES COMPUESTAS -->
+    <div id="sec-compuestas" class="card p-4 mb-4 d-none">
+      <h2 class="h5">🔗 Oraciones compuestas</h2>
+      <div id="preguntasCompuestas"></div>
+      <button class="btn btn-primary mt-2" onclick="corregir('compuestas')">Corregir</button>
+      <div id="res-compuestas" class="mt-3"></div>
+    </div>
+
+    <!-- ESCRITURA -->
+    <div id="sec-escritura" class="card p-4 mb-4 d-none">
+      <h2 class="h5">✍️ Producción escrita</h2>
+      <p>Escribe 30-50 palabras sobre el texto. Usa al menos: <strong>Lotman, frontera, aunque, porque</strong>.</p>
+      <textarea id="textoEscritura" class="form-control" rows="5" placeholder="Escribe aquí..."></textarea>
+      <button class="btn btn-primary mt-2" onclick="corregirEscritura()">Evaluar</button>
+      <div id="res-escritura" class="mt-3"></div>
+    </div>
+
+    <!-- ESCUCHA -->
+    <div id="sec-escucha" class="card p-4 mb-4 d-none">
+      <h2 class="h5">🎧 Escucha y repite</h2>
+      <p class="text-muted">Pulsa 🔊 para oír la frase.</p>
+      <ul class="list-group">
+        <li class="list-group-item d-flex justify-content-between align-items-center">Ese es Lotman. Dijo que la cultura es un sistema de signos.<button class="btn btn-sm btn-outline-primary" onclick="hablar('Ese es Lotman. Dijo que la cultura es un sistema de signos.')">🔊</button></li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">La semiosfera es el espacio donde viven los signos.<button class="btn btn-sm btn-outline-primary" onclick="hablar('La semiosfera es el espacio donde viven los signos.')">🔊</button></li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">La frontera no es un límite: es un lugar de traducción.<button class="btn btn-sm btn-outline-primary" onclick="hablar('La frontera no es un límite: es un lugar de traducción.')">🔊</button></li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">Un signo no existe aislado: existe en diálogo con otros signos.<button class="btn btn-sm btn-outline-primary" onclick="hablar('Un signo no existe aislado: existe en diálogo con otros signos.')">🔊</button></li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">Aunque la semiosfera se construya con signos, si no hay frontera que traduzca, no hay cultura: hay cárcel.<button class="btn btn-sm btn-outline-primary" onclick="hablar('Aunque la semiosfera se construya con signos, si no hay frontera que traduzca, no hay cultura: hay cárcel.')">🔊</button></li>
+      </ul>
+      <button class="btn btn-primary mt-3" onclick="marcarHecho('escucha')">✔ He escuchado y repetido</button>
+    </div>
+
+    <!-- RETO FINAL -->
+    <div id="sec-reto" class="card p-4 mb-4 d-none">
+      <h2 class="h5">🏆 Reto final</h2>
+      <p>Completa todas las secciones para desbloquear la insignia <strong>Guardián de la Semiosfera</strong> 🌍.</p>
+      <ul id="listaReto" class="list-group mb-3"></ul>
+      <button class="btn btn-success" onclick="comprobarReto()">Comprobar reto</button>
+      <div id="res-reto" class="mt-3"></div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER + EXPORT/IMPORT -->
+  <footer class="text-center text-muted small mt-4">
+    Retorica+ Lee · A1 · Capítulo 12 ·
+    <button class="btn btn-link btn-sm p-0" onclick="exportarJSON()">💾 Exportar progreso</button> ·
+    <button class="btn btn-link btn-sm p-0" onclick="document.getElementById('fileImport').click()">📂 Importar</button> ·
+    <button class="btn btn-link btn-sm p-0" onclick="reiniciar()">🔄 Reiniciar</button>
+    <input type="file" id="fileImport" accept="application/json" class="d-none" onchange="importarJSON(event)">
+  </footer>
+</div>
+
+<script>
+/* ====== ESTADO Y PROGRESO ====== */
+const CLAVE = 'retorica_lee_cap12';
+let estado = JSON.parse(localStorage.getItem(CLAVE)) || {hechos:{}, literal:null, inferencial:null, compuestas:null, escritura:null};
+
+function guardar(){ localStorage.setItem(CLAVE, JSON.stringify(estado)); actualizarProgreso(); }
+function marcarHecho(id){ estado.hechos[id]=true; guardar(); alert('✔ Sección marcada como completada'); }
+
+function actualizarProgreso(){
+  const total = 8;
+  const hechos = Object.keys(estado.hechos).filter(k=>estado.hechos[k]).length
+    + (estado.literal?.ok?1:0) + (estado.inferencial?.ok?1:0)
+    + (estado.compuestas?.ok?1:0) + (estado.escritura?.ok?1:0);
+  const pct = Math.min(100, Math.round(hechos/total*100));
+  const barra = document.getElementById('barraProgreso');
+  barra.style.width = pct+'%';
+  barra.textContent = pct+'%';
+}
+
+/* ====== NAVEGACIÓN ====== */
+function mostrar(sec){
+  document.querySelectorAll('#secciones > div').forEach(d=>d.classList.add('d-none'));
+  const el = document.getElementById('sec-'+sec);
+  if(el) el.classList.remove('d-none');
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(sec==='reto') pintarReto();
+}
+
+/* ====== VOCABULARIO ====== */
+function toggleDef(el){ el.querySelector('.def').classList.toggle('d-none'); }
+
+/* ====== PREGUNTAS ====== */
+const preguntasLiteral = [
+  {q:'¿A qué ciudad viajó la nave?', op:['A Ginebra','A Tartu','A Praga','A Cambridge'], ok:1},
+  {q:'¿Quién es Lotman?', op:['Un poeta','Un semiótico ruso','Un robot','Un rey'], ok:1},
+  {q:'¿Qué es la semiosfera?', op:['Un planeta','El espacio donde viven los signos','Un idioma','Un libro'], ok:1},
+  {q:'¿Qué es la frontera para Lotman?', op:['Un límite','Un lugar de traducción','Un muro','Un río'], ok:1},
+  {q:'¿Qué es la cultura para Lotman?', op:['Un conjunto de reglas','Un sistema de signos','Un idioma','Un libro'], ok:1},
+  {q:'¿Qué le falta a la oración de Lotman?', op:['Verbos','Oralidad','Sujeto','Comas'], ok:1}
+];
+const preguntasInferencial = [
+  {q:'Un signo existe aislado.', op:['Verdadero','Falso','No se dice'], ok:1, just:'Pista: "Un signo no existe aislado".'},
+  {q:'La frontera es solo un límite.', op:['Verdadero','Falso','No se dice'], ok:1, just:'Pista: "La frontera no es un límite: es un lugar de traducción".'},
+  {q:'Lotman quiere ordenar la cultura.', op:['Verdadero','Falso','No se dice'], ok:1, just:'Pista: "Yo no quiero ordenar. Quiero entender".'},
+  {q:'Si no hay frontera que traduzca, hay cárcel.', op:['Verdadero','Falso','No se dice'], ok:0, just:'Pista: "Si no hay frontera que traduzca, entonces no hay cultura: hay cárcel".'}
+];
+const preguntasCompuestas = [
+  {q:'Une con "y": La nave salió de Pensilvania. Apareció una nueva coordenada.', op:['La nave salió de Pensilvania y apareció una nueva coordenada.','La nave salió de Pensilvania pero apareció una nueva coordenada.','La nave salió de Pensilvania porque apareció una nueva coordenada.'], ok:0},
+  {q:'Une con "pero": La frontera no es un límite. Es un lugar de traducción.', op:['La frontera no es un límite y es un lugar de traducción.','La frontera no es un límite, pero es un lugar de traducción.','La frontera no es un límite porque es un lugar de traducción.'], ok:1},
+  {q:'Une con "porque": La máquina destruye la diversidad. Educa en una sola cultura.', op:['La máquina destruye la diversidad porque educa en una sola cultura.','La máquina destruye la diversidad pero educa en una sola cultura.','La máquina destruye la diversidad y educa en una sola cultura.'], ok:0},
+  {q:'Elige el conector: La frontera no es un límite, ___ un lugar de traducción.', op:['y','sino','porque','aunque'], ok:1},
+  {q:'Elige el conector: ___ la semiosfera se construya con signos, si no hay frontera que traduzca, no hay cultura.', op:['Porque','Aunque','Pero','Y'], ok:1}
+];
+
+function pintarPreguntas(id, lista){
+  const cont = document.getElementById('preguntas'+id.charAt(0).toUpperCase()+id.slice(1));
+  cont.innerHTML = lista.map((p,i)=>`
+    <div class="mb-3 p-2 border rounded" id="p-${id}-${i}">
+      <p class="fw-bold mb-2">${i+1}. ${p.q}</p>
+      ${p.op.map((o,j)=>`<div class="form-check"><input class="form-check-input opcion" type="radio" name="${id}-${i}" value="${j}" id="${id}-${i}-${j}"><label class="form-check-label" for="${id}-${i}-${j}">${o}</label></div>`).join('')}
+      ${p.just?`<small class="text-muted">${p.just}</small>`:''}
+    </div>`).join('');
+}
+pintarPreguntas('literal', preguntasLiteral);
+pintarPreguntas('inferencial', preguntasInferencial);
+pintarPreguntas('compuestas', preguntasCompuestas);
+
+function corregir(id){
+  const lista = id==='literal'?preguntasLiteral : id==='inferencial'?preguntasInferencial : preguntasCompuestas;
+  let aciertos=0;
+  lista.forEach((p,i)=>{
+    const sel = document.querySelector(`input[name="${id}-${i}"]:checked`);
+    const div = document.getElementById(`p-${id}-${i}`);
+    div.classList.remove('correcto','incorrecto');
+    if(sel && +sel.value===p.ok){ div.classList.add('correcto'); aciertos++; }
+    else { div.classList.add('incorrecto'); }
+  });
+  const ok = aciertos===lista.length;
+  estado[id] = {aciertos, total:lista.length, ok};
+  guardar();
+  document.getElementById('res-'+id).innerHTML = `<div class="alert ${ok?'alert-success':'alert-warning'}">Aciertos: <strong>${aciertos}/${lista.length}</strong> ${ok?'🎉 ¡Perfecto!':'Revisa las respuestas marcadas en rojo.'}</div>`;
+}
+
+/* ====== ESCRITURA ====== */
+function corregirEscritura(){
+  const txt = document.getElementById('textoEscritura').value.trim();
+  const palabras = txt.split(/\s+/).filter(Boolean);
+  const req = ['lotman','frontera','aunque','porque'];
+  const faltan = req.filter(r=>!txt.toLowerCase().includes(r));
+  const ok = palabras.length>=30 && faltan.length===0;
+  estado.escritura = {ok, palabras:palabras.length, faltan};
+  guardar();
+  document.getElementById('res-escritura').innerHTML = `<div class="alert ${ok?'alert-success':'alert-warning'}">
+    Palabras: <strong>${palabras.length}</strong> (mínimo 30)<br>
+    ${faltan.length? 'Faltan: <strong>'+faltan.join(', ')+'</strong>' : '✔ Usaste todas las palabras requeridas.'}
+  </div>`;
+}
+
+/* ====== AUDIO ====== */
+function hablar(t){
+  if(!('speechSynthesis' in window)){ alert('Tu navegador no soporta audio.'); return; }
+  const u = new SpeechSynthesisUtterance(t);
+  u.lang = 'es-ES'; u.rate = .9;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+
+/* ====== RETO ====== */
+function pintarReto(){
+  const items = [
+    ['lectura','📖 Leer el texto', estado.hechos.lectura],
+    ['vocabulario','🔤 Estudiar vocabulario', estado.hechos.vocabulario],
+    ['literal','✅ Comprensión literal', estado.literal?.ok],
+    ['inferencial','🧠 Inferencial', estado.inferencial?.ok],
+    ['compuestas','🔗 Oraciones compuestas', estado.compuestas?.ok],
+    ['escritura','✍️ Producción escrita', estado.escritura?.ok],
+    ['escucha','🎧 Escucha y repite', estado.hechos.escucha]
+  ];
+  document.getElementById('listaReto').innerHTML = items.map(([id,txt,ok])=>
+    `<li class="list-group-item d-flex justify-content-between">${txt}<span>${ok?'✅':'⬜'}</span></li>`).join('');
+}
+function comprobarReto(){
+  const items = [estado.hechos.lectura, estado.hechos.vocabulario, estado.literal?.ok, estado.inferencial?.ok, estado.compuestas?.ok, estado.escritura?.ok, estado.hechos.escucha];
+  const ok = items.every(Boolean);
+  document.getElementById('res-reto').innerHTML = ok
+    ? `<div class="alert alert-success">🏆 ¡Insignia desbloqueada: <strong>Guardián de la Semiosfera</strong> 🌍!<br>Has completado el Capítulo 12.</div>`
+    : `<div class="alert alert-warning">Todavía falta alguna sección. Revisa la lista.</div>`;
+}
+
+/* ====== TEMA OSCURO ====== */
+function toggleTema(){
+  document.body.classList.toggle('oscuro');
+  const oscuro = document.body.classList.contains('oscuro');
+  document.getElementById('btnTema').textContent = oscuro ? '☀️ Modo claro' : '🌙 Modo oscuro';
+  localStorage.setItem(CLAVE+'_tema', oscuro ? 'oscuro' : 'claro');
+}
+(function(){
+  const t = localStorage.getItem(CLAVE+'_tema');
+  if(t==='oscuro'){ document.body.classList.add('oscuro'); document.getElementById('btnTema').textContent='☀️ Modo claro'; }
+})();
+
+/* ====== EXPORTAR / IMPORTAR JSON ====== */
+function exportarJSON(){
+  const data = {capitulo:12, clave:CLAVE, estado, exportado:new Date().toISOString()};
+  const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'retorica_lee_cap12_progreso.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function importarJSON(ev){
+  const file = ev.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e=>{
+    try{
+      const data = JSON.parse(e.target.result);
+      if(!data.estado) throw new Error('Formato inválido');
+      estado = data.estado;
+      guardar();
+      alert('✔ Progreso importado correctamente.');
+    }catch(err){ alert('❌ Error al importar: '+err.message); }
+  };
+  reader.readAsText(file);
+}
+
+/* ====== REINICIAR ====== */
+function reiniciar(){
+  if(confirm('¿Reiniciar todo el progreso?')){
+    localStorage.removeItem(CLAVE);
+    estado = {hechos:{}, literal:null, inferencial:null, compuestas:null, escritura:null};
+    actualizarProgreso();
+    document.querySelectorAll('.alert').forEach(a=>a.remove());
+    document.querySelectorAll('.correcto,.incorrecto').forEach(d=>d.classList.remove('correcto','incorrecto'));
+    document.getElementById('textoEscritura').value='';
+  }
+}
+
+actualizarProgreso();
+</script>
+</body>
+</html>

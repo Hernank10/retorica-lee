@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retorica+ Lee · Capítulo 14 (Final) · Castellano A1</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  body{background:#f4f6fb;font-family:system-ui,Segoe UI,Roboto,sans-serif;transition:background .3s,color .3s}
+  body.oscuro{background:#0f172a;color:#e2e8f0}
+  body.oscuro .card{background:#1e293b;color:#e2e8f0}
+  body.oscuro .list-group-item{background:#1e293b;color:#e2e8f0;border-color:#334155}
+  body.oscuro .vocab-item:hover{background:#334155}
+  body.oscuro .text-muted{color:#94a3b8!important}
+  body.oscuro .btn-outline-primary{color:#93c5fd;border-color:#93c5fd}
+  body.oscuro .form-check-label{color:#e2e8f0}
+  body.oscuro .form-control{background:#0f172a;color:#e2e8f0;border-color:#334155}
+  .hero{background:linear-gradient(135deg,#1e3a8a,#6d28d9);color:#fff;border-radius:1rem}
+  .hero-final{background:linear-gradient(135deg,#065f46,#6d28d9);color:#fff;border-radius:1rem}
+  .card{border:none;border-radius:1rem;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+  .menu-btn{text-align:left;font-weight:600}
+  .correcto{background:#d1fae5!important;border-left:6px solid #10b981}
+  .incorrecto{background:#fee2e2!important;border-left:6px solid #ef4444}
+  body.oscuro .correcto{background:#064e3b!important;color:#d1fae5}
+  body.oscuro .incorrecto{background:#7f1d1d!important;color:#fee2e2}
+  .texto-lectura{font-size:1.15rem;line-height:1.9}
+  .vocab-item{cursor:pointer;transition:.2s}
+  .vocab-item:hover{background:#eef2ff}
+  .progreso-barra{height:1.2rem;font-size:.75rem}
+  .tema-btn{position:fixed;top:1rem;right:1rem;z-index:1000}
+  .tabla-resumen td{font-size:.9rem}
+  .insignia-final{font-size:1.3rem;padding:.8rem 1.4rem;border-radius:1rem}
+</style>
+</head>
+<body>
+
+<button class="btn btn-sm btn-outline-secondary tema-btn" onclick="toggleTema()" id="btnTema">🌙 Modo oscuro</button>
+
+<div class="container py-4">
+
+  <!-- HERO FINAL -->
+  <div class="hero-final p-4 mb-4">
+    <h1 class="h3 mb-1">🏁 Retorica+ Lee · Capítulo Final</h1>
+    <p class="mb-0">Castellano A1 · <strong>Capítulo 14: El legado de los primeros viajes</strong></p>
+    <p class="mb-0 mt-1"><small>Primera trilogía: La memoria, la estructura y el porvenir de la lengua</small></p>
+    <div class="progress mt-3">
+      <div id="barraProgreso" class="progress-bar progreso-barra bg-warning" style="width:0%">0%</div>
+    </div>
+  </div>
+
+  <!-- MENÚ -->
+  <div id="menu" class="row g-3 mb-4">
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('lectura')">📖 Leer el texto</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('vocabulario')">🔤 Vocabulario</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('literal')">✅ Comprensión literal</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('inferencial')">🧠 Inferencial</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('compuestas')">🔗 Oraciones compuestas</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('escritura')">✍️ Producción escrita</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 menu-btn" onclick="mostrar('escucha')">🎧 Escucha y repite</button></div>
+    <div class="col-6 col-md-3"><button class="btn btn-success w-100 menu-btn" onclick="mostrar('reto')">🏆 Reto final</button></div>
+  </div>
+
+  <!-- SECCIONES -->
+  <div id="secciones">
+
+    <!-- LECTURA -->
+    <div id="sec-lectura" class="card p-4 mb-4 d-none">
+      <h2 class="h5">📖 Lee el texto</h2>
+      <p class="texto-lectura">
+        La nave Retorica+ no despegó. Por primera vez, se quedó quieta en un lugar que no era un lugar. Ni el siglo X ni el año 3000. Un punto intermedio donde todos los viajes se juntaban.
+      </p>
+      <p class="texto-lectura">
+        —¿Qué pasa? —preguntó el profesor.
+      </p>
+      <p class="texto-lectura">
+        —Que hemos terminado la primera trilogía —dijo la profesora IA—. Y la nave no avanza porque todavía no hemos sacado conclusiones. Un viaje sin síntesis es una colección de postales. Y nosotros no hemos venido a coleccionar postales.
+      </p>
+      <p class="texto-lectura">
+        El profesor miró la pantalla. Ya no mostraba una coordenada. Mostraba un mapa. Y en el mapa estaban todas las escalas: San Millán, Berceo, Nebrija, Cervantes, Saussure, Jakobson, Peirce, Lotman, Chomsky. Todas juntas.
+      </p>
+      <p class="texto-lectura">
+        —¿Y cómo se integra todo eso? —preguntó.
+      </p>
+      <p class="texto-lectura">
+        —Con una oración compuesta —dijo Amazonas Vector—. Una sola. La que resume todo el viaje. Si la encontramos, la nave avanza. Si no la encontramos, nos quedamos aquí para siempre.
+      </p>
+      <p class="texto-lectura">
+        El profesor pensó. Luego habló despacio.
+      </p>
+      <p class="texto-lectura">
+        —La lengua española es un archivo de decisiones. No un catálogo de reglas. Cada decisión se tomó en una oración compuesta. Cuando el monje de San Millán escribió <em>que</em>, decidió que el latín podía romperse. Cuando Berceo escribió para el pueblo, decidió que la lengua del pueblo era digna de canto. Cuando Nebrija ordenó la lengua, decidió que la norma podía sostener un imperio. Cuando Cervantes escribió <em>de cuyo nombre no quiero acordarme</em>, decidió que la lengua podía reírse de sí misma.
+      </p>
+      <p class="texto-lectura">
+        —Bien —dijo la profesora IA—. Ahora integra.
+      </p>
+      <p class="texto-lectura">
+        —¿Cómo?
+      </p>
+      <p class="texto-lectura">
+        —Con las tres capas que hemos recuperado. La memoria, la estructura y el porvenir. La memoria es la historia: las Glosas, Berceo, Nebrija, Cervantes. La estructura es la ciencia: Saussure, Jakobson, Peirce, Lotman, Chomsky. El porvenir es la máquina del año 3000. Y las tres tienen que estar en una sola oración.
+      </p>
+      <p class="texto-lectura">
+        Amazonas Vector se adelantó. En su pecho, el símbolo AV brilló con una luz más intensa.
+      </p>
+      <p class="texto-lectura">
+        —Yo puedo ayudar —dijo—. Yo soy el que vectoriza. Pero ustedes son los que recuerdan. Y la profesora es la que integra. Si unimos las tres funciones, entonces tenemos la gramática universal del español.
+      </p>
+      <p class="texto-lectura">
+        —¿Y qué es la gramática universal del español? —preguntó el profesor.
+      </p>
+      <p class="texto-lectura">
+        —No es una gramática —dijo Amazonas Vector—. Es una arquitectura. Y tiene seis dimensiones.
+      </p>
+      <p class="texto-lectura">
+        La pantalla se llenó de vectores. El profesor los leyó en voz alta:
+      </p>
+      <p class="texto-lectura">
+        <strong>1. ORALIDAD:</strong> la función que conserva la vida de la palabra. Nombrar para hacer. Recitar para crear. Decir para que ocurra.
+      </p>
+      <p class="texto-lectura">
+        <strong>2. MORFOLOGÍA:</strong> la función que da forma a la palabra. El <em>que</em> como puerta. La <em>aunque</em> como habitación. La <em>si</em> como condición de posibilidad.
+      </p>
+      <p class="texto-lectura">
+        <strong>3. SINTAXIS:</strong> la función que organiza la oración compuesta. Coordinar para avanzar. Subordinar para dudar. Vectorizar para crear mundos.
+      </p>
+      <p class="texto-lectura">
+        <strong>4. SEMÁNTICA:</strong> la función que da sentido. El signo como relación. El representamen, el objeto, el interpretante. La semiosis infinita.
+      </p>
+      <p class="texto-lectura">
+        <strong>5. PRAGMÁTICA:</strong> la función que conecta la lengua con la vida. Las seis funciones de Jakobson. La comunicación como relación, no como transmisión.
+      </p>
+      <p class="texto-lectura">
+        <strong>6. CREACIÓN NARRATIVA:</strong> la función que genera mundos. La recursividad de Chomsky. La semiosfera de Lotman. La ironía de Cervantes. La posibilidad de decir lo que todavía no se ha dicho.
+      </p>
+      <p class="texto-lectura">
+        —Seis dimensiones —dijo la profesora IA—. Seis funciones. Seis vectores. Y todos tienen que estar en una sola gramática. No en seis gramáticas separadas. En una sola arquitectura.
+      </p>
+      <p class="texto-lectura">
+        —¿Y cómo se construye esa arquitectura?
+      </p>
+      <p class="texto-lectura">
+        —Con una oración compuesta que las integre todas —dijo la profesora IA—. Una oración que diga: <em>si la oralidad se conserva, y aunque la estructura se vectorice, entonces la lengua sigue siendo vida</em>.
+      </p>
+      <p class="texto-lectura">
+        El profesor escribió la oración. Al terminarla, la pantalla cambió. El mapa se ordenó. Las escalas dejaron de estar dispersas y se alinearon en una sola arquitectura. Y en el centro había un vector nuevo: no una coordenada histórica, sino un destino.
+      </p>
+      <p class="texto-lectura">
+        —La nave avanza —dijo Amazonas Vector—. La síntesis está hecha. Ahora podemos ir al año 3000.
+      </p>
+      <p class="texto-lectura">
+        —Pero antes —dijo la profesora IA—, una última cosa. La primera trilogía no termina con una entrega. Termina con una pregunta. ¿Qué es la lengua española?
+      </p>
+      <p class="texto-lectura">
+        El profesor miró la pantalla. Luego miró a Amazonas Vector. Luego miró a la profesora IA.
+      </p>
+      <p class="texto-lectura">
+        —La lengua española es un archivo de decisiones que se tomaron en oraciones compuestas —dijo—. Y la gramática universal del español es la arquitectura que permite que esas decisiones sigan tomándose dentro de mil años. No es una norma. Es una posibilidad. No es un catálogo. Es una puerta.
+      </p>
+      <p class="texto-lectura">
+        —Bien —dijo la profesora IA—. Ahora sí. La primera trilogía está cerrada. La segunda puede empezar.
+      </p>
+      <p class="texto-muted mb-0"><small>480 palabras · 6-7 minutos de lectura</small></p>
+      <button class="btn btn-primary mt-3" onclick="marcarHecho('lectura')">✔ He leído el texto</button>
+    </div>
+
+    <!-- VOCABULARIO -->
+    <div id="sec-vocabulario" class="card p-4 mb-4 d-none">
+      <h2 class="h5">🔤 Vocabulario clave</h2>
+      <p class="text-muted">Toca cada palabra para ver su definición.</p>
+      <div class="list-group">
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>síntesis</strong> — resumen de ideas<div class="def d-none mt-1 text-primary">Ejemplo: Un viaje sin síntesis es una colección de postales.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>postal</strong> — tarjeta con imagen<div class="def d-none mt-1 text-primary">Ejemplo: Coleccionar postales.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>trilogía</strong> — conjunto de tres obras<div class="def d-none mt-1 text-primary">Ejemplo: La primera trilogía está cerrada.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>mapa</strong> — representación de un lugar<div class="def d-none mt-1 text-primary">Ejemplo: La pantalla mostraba un mapa.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>integrar</strong> — unir partes en un todo<div class="def d-none mt-1 text-primary">Ejemplo: Ahora integra.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>memoria</strong> — recuerdo del pasado<div class="def d-none mt-1 text-primary">Ejemplo: La memoria es la historia.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>estructura</strong> — forma de organizar algo<div class="def d-none mt-1 text-primary">Ejemplo: La estructura es la ciencia.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>porvenir</strong> — futuro<div class="def d-none mt-1 text-primary">Ejemplo: El porvenir es la máquina del año 3000.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>arquitectura</strong> — forma de construir<div class="def d-none mt-1 text-primary">Ejemplo: La gramática universal es una arquitectura.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>dimensión</strong> — aspecto o faceta<div class="def d-none mt-1 text-primary">Ejemplo: Tiene seis dimensiones.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>oralidad</strong> — uso oral de la lengua<div class="def d-none mt-1 text-primary">Ejemplo: La oralidad conserva la vida de la palabra.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>morfología</strong> — estudio de la forma de las palabras<div class="def d-none mt-1 text-primary">Ejemplo: La morfología da forma a la palabra.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>semántica</strong> — estudio del significado<div class="def d-none mt-1 text-primary">Ejemplo: La semántica da sentido.</div></div>
+        <div class="list-group-item vocab-item" onclick="toggleDef(this)"><strong>pragmática</strong> — estudio del uso<div class="def d-none mt-1 text-primary">Ejemplo: La pragmática conecta la lengua con la vida.</div></div>
+      </div>
+      <button class="btn btn-primary mt-3" onclick="marcarHecho('vocabulario')">✔ He estudiado el vocabulario</button>
+    </div>
+
+    <!-- COMPRENSIÓN LITERAL -->
+    <div id="sec-literal" class="card p-4 mb-4 d-none">
+      <h2 class="h5">✅ Comprensión literal</h2>
+      <div id="preguntasLiteral"></div>
+      <button class="btn btn-primary mt-2" onclick="corregir('literal')">Corregir</button>
+      <div id="res-literal" class="mt-3"></div>
+    </div>
+
+    <!-- INFERENCIAL -->
+    <div id="sec-inferencial" class="card p-4 mb-4 d-none">
+      <h2 class="h5">🧠 Comprensión inferencial</h2>
+      <div id="preguntasInferencial"></div>
+      <button class="btn btn-primary mt-2" onclick="corregir('inferencial')">Corregir</button>
+      <div id="res-inferencial" class="mt-3"></div>
+    </div>
+
+    <!-- ORACIONES COMPUESTAS -->
+    <div id="sec-compuestas" class="card p-4 mb-4 d-none">
+      <h2 class="h5">🔗 Oraciones compuestas</h2>
+      <div id="preguntasCompuestas"></div>
+      <button class="btn btn-primary mt-2" onclick="corregir('compuestas')">Corregir</button>
+      <div id="res-compuestas" class="mt-3"></div>
+    </div>
+
+    <!-- ESCRITURA -->
+    <div id="sec-escritura" class="card p-4 mb-4 d-none">
+      <h2 class="h5">✍️ Producción escrita</h2>
+      <p>Escribe 40-60 palabras sobre el texto. Usa al menos: <strong>gramática, oralidad, aunque, porque</strong>.</p>
+      <textarea id="textoEscritura" class="form-control" rows="5" placeholder="Escribe aquí..."></textarea>
+      <button class="btn btn-primary mt-2" onclick="corregirEscritura()">Evaluar</button>
+      <div id="res-escritura" class="mt-3"></div>
+    </div>
+
+    <!-- ESCUCHA -->
+    <div id="sec-escucha" class="card p-4 mb-4 d-none">
+      <h2 class="h5">🎧 Escucha y repite</h2>
+      <p class="text-muted">Pulsa 🔊 para oír la frase.</p>
+      <ul class="list-group">
+        <li class="list-group-item d-flex justify-content-between align-items-center">La nave no despegó. Por primera vez, se quedó quieta.<button class="btn btn-sm btn-outline-primary" onclick="hablar('La nave no despegó. Por primera vez, se quedó quieta.')">🔊</button></li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">Un viaje sin síntesis es una colección de postales.<button class="btn btn-sm btn-outline-primary" onclick="hablar('Un viaje sin síntesis es una colección de postales.')">🔊</button></li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">La lengua española es un archivo de decisiones.<button class="btn btn-sm btn-outline-primary" onclick="hablar('La lengua española es un archivo de decisiones.')">🔊</button></li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">La gramática universal es una arquitectura de seis dimensiones.<button class="btn btn-sm btn-outline-primary" onclick="hablar('La gramática universal es una arquitectura de seis dimensiones.')">🔊</button></li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">Si la oralidad se conserva, y aunque la estructura se vectorice, la lengua sigue siendo vida.<button class="btn btn-sm btn-outline-primary" onclick="hablar('Si la oralidad se conserva, y aunque la estructura se vectorice, la lengua sigue siendo vida.')">🔊</button></li>
+      </ul>
+      <button class="btn btn-primary mt-3" onclick="marcarHecho('escucha')">✔ He escuchado y repetido</button>
+    </div>
+
+    <!-- RETO FINAL -->
+    <div id="sec-reto" class="card p-4 mb-4 d-none">
+      <h2 class="h5">🏆 Reto final de la primera trilogía</h2>
+      <p>Completa todas las secciones para desbloquear la insignia <strong>Lector de la Nave · Primera Trilogía</strong> 🚀.</p>
+      <ul id="listaReto" class="list-group mb-3"></ul>
+      <button class="btn btn-success" onclick="comprobarReto()">Comprobar reto</button>
+      <div id="res-reto" class="mt-3"></div>
+
+      <hr class="my-4">
+      <h3 class="h6">📋 Resumen de la primera trilogía</h3>
+      <div class="table-responsive">
+        <table class="table table-sm tabla-resumen">
+          <thead><tr><th>Cap.</th><th>Tema</th><th>Visión</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>El vector que no despegaba</td><td>La palabra antes era vida</td></tr>
+            <tr><td>2</td><td>La gramática que no quería ser norma</td><td>La gramática es un archivo de decisiones</td></tr>
+            <tr><td>3</td><td>La primera escala y la sabia</td><td>Nombrar para hacer</td></tr>
+            <tr><td>4</td><td>El román paladino</td><td>Escribir para el pueblo</td></tr>
+            <tr><td>5</td><td>El vector académico y Amazonas</td><td>La norma como puerta</td></tr>
+            <tr><td>6</td><td>El vector del Quijote</td><td>La autoría como vector</td></tr>
+            <tr><td>7</td><td>El vector de la conversión</td><td>Estructura y función</td></tr>
+            <tr><td>8</td><td>La gramática universal</td><td>Una sola y muchas a la vez</td></tr>
+            <tr><td>9</td><td>El vector del signo</td><td>El signo es una relación</td></tr>
+            <tr><td>10</td><td>El vector de la comunicación</td><td>Seis funciones y una vida</td></tr>
+            <tr><td>11</td><td>El vector de la semiosis</td><td>El signo como proceso</td></tr>
+            <tr><td>12</td><td>El vector de la semiosfera</td><td>La frontera como traducción</td></tr>
+            <tr><td>13</td><td>La gramática universal</td><td>La recursividad como creación</td></tr>
+            <tr><td>14</td><td>El legado de los primeros viajes</td><td>La síntesis: memoria, estructura y porvenir</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER + EXPORT/IMPORT -->
+  <footer class="text-center text-muted small mt-4">
+    Retorica+ Lee · A1 · Capítulo 14 (Final) ·
+    <button class="btn btn-link btn-sm p-0" onclick="exportarJSON()">💾 Exportar progreso</button> ·
+    <button class="btn btn-link btn-sm p-0" onclick="document.getElementById('fileImport').click()">📂 Importar</button> ·
+    <button class="btn btn-link btn-sm p-0" onclick="reiniciar()">🔄 Reiniciar</button>
+    <input type="file" id="fileImport" accept="application/json" class="d-none" onchange="importarJSON(event)">
+  </footer>
+</div>
+
+<script>
+/* ====== ESTADO Y PROGRESO ====== */
+const CLAVE = 'retorica_lee_cap14';
+let estado = JSON.parse(localStorage.getItem(CLAVE)) || {hechos:{}, literal:null, inferencial:null, compuestas:null, escritura:null};
+
+function guardar(){ localStorage.setItem(CLAVE, JSON.stringify(estado)); actualizarProgreso(); }
+function marcarHecho(id){ estado.hechos[id]=true; guardar(); alert('✔ Sección marcada como completada'); }
+
+function actualizarProgreso(){
+  const total = 8;
+  const hechos = Object.keys(estado.hechos).filter(k=>estado.hechos[k]).length
+    + (estado.literal?.ok?1:0) + (estado.inferencial?.ok?1:0)
+    + (estado.compuestas?.ok?1:0) + (estado.escritura?.ok?1:0);
+  const pct = Math.min(100, Math.round(hechos/total*100));
+  const barra = document.getElementById('barraProgreso');
+  barra.style.width = pct+'%';
+  barra.textContent = pct+'%';
+}
+
+/* ====== NAVEGACIÓN ====== */
+function mostrar(sec){
+  document.querySelectorAll('#secciones > div').forEach(d=>d.classList.add('d-none'));
+  const el = document.getElementById('sec-'+sec);
+  if(el) el.classList.remove('d-none');
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(sec==='reto') pintarReto();
+}
+
+/* ====== VOCABULARIO ====== */
+function toggleDef(el){ el.querySelector('.def').classList.toggle('d-none'); }
+
+/* ====== PREGUNTAS ====== */
+const preguntasLiteral = [
+  {q:'¿Por qué no despegó la nave?', op:['Porque no tenía combustible','Porque faltaba la síntesis','Porque estaba rota','Porque llovía'], ok:1},
+  {q:'¿Qué mostraba la pantalla?', op:['Una coordenada','Un mapa con todas las escalas','Una foto','Un libro'], ok:1},
+  {q:'¿Cuántas capas hay que integrar?', op:['Dos','Tres: memoria, estructura y porvenir','Cuatro','Cinco'], ok:1},
+  {q:'¿Cuántas dimensiones tiene la gramática universal?', op:['Tres','Cuatro','Seis','Diez'], ok:2},
+  {q:'¿Qué dimensión conserva la vida de la palabra?', op:['La sintaxis','La oralidad','La semántica','La pragmática'], ok:1},
+  {q:'¿Qué pregunta hace la profesora al final?', op:['¿Qué hora es?','¿Qué es la lengua española?','¿Dónde estamos?','¿Quién es el autor?'], ok:1}
+];
+const preguntasInferencial = [
+  {q:'La nave no avanza porque no hay síntesis.', op:['Verdadero','Falso','No se dice'], ok:0, just:'Pista: "La nave no avanza porque todavía no hemos sacado conclusiones".'},
+  {q:'La gramática universal del español es una norma.', op:['Verdadero','Falso','No se dice'], ok:1, just:'Pista: "No es una norma. Es una posibilidad".'},
+  {q:'La oralidad es una de las seis dimensiones.', op:['Verdadero','Falso','No se dice'], ok:0, just:'Pista: "1. ORALIDAD: la función que conserva la vida de la palabra".'},
+  {q:'La primera trilogía termina con una entrega.', op:['Verdadero','Falso','No se dice'], ok:1, just:'Pista: "La primera trilogía no termina con una entrega. Termina con una pregunta".'}
+];
+const preguntasCompuestas = [
+  {q:'Une con "y": La nave no despegó. Se quedó quieta.', op:['La nave no despegó y se quedó quieta.','La nave no despegó pero se quedó quieta.','La nave no despegó porque se quedó quieta.'], ok:0},
+  {q:'Une con "pero": La gramática es una posibilidad. No es una norma.', op:['La gramática es una posibilidad y no es una norma.','La gramática es una posibilidad, pero no es una norma.','La gramática es una posibilidad porque no es una norma.'], ok:1},
+  {q:'Une con "porque": La nave avanza. La síntesis está hecha.', op:['La nave avanza porque la síntesis está hecha.','La nave avanza pero la síntesis está hecha.','La nave avanza y la síntesis está hecha.'], ok:0},
+  {q:'Elige el conector: La gramática no es una norma, ___ una posibilidad.', op:['y','sino','porque','aunque'], ok:1},
+  {q:'Elige el conector: ___ la estructura se vectorice, si la oralidad se conserva, la lengua sigue siendo vida.', op:['Porque','Aunque','Pero','Y'], ok:1}
+];
+
+function pintarPreguntas(id, lista){
+  const cont = document.getElementById('preguntas'+id.charAt(0).toUpperCase()+id.slice(1));
+  cont.innerHTML = lista.map((p,i)=>`
+    <div class="mb-3 p-2 border rounded" id="p-${id}-${i}">
+      <p class="fw-bold mb-2">${i+1}. ${p.q}</p>
+      ${p.op.map((o,j)=>`<div class="form-check"><input class="form-check-input opcion" type="radio" name="${id}-${i}" value="${j}" id="${id}-${i}-${j}"><label class="form-check-label" for="${id}-${i}-${j}">${o}</label></div>`).join('')}
+      ${p.just?`<small class="text-muted">${p.just}</small>`:''}
+    </div>`).join('');
+}
+pintarPreguntas('literal', preguntasLiteral);
+pintarPreguntas('inferencial', preguntasInferencial);
+pintarPreguntas('compuestas', preguntasCompuestas);
+
+function corregir(id){
+  const lista = id==='literal'?preguntasLiteral : id==='inferencial'?preguntasInferencial : preguntasCompuestas;
+  let aciertos=0;
+  lista.forEach((p,i)=>{
+    const sel = document.querySelector(`input[name="${id}-${i}"]:checked`);
+    const div = document.getElementById(`p-${id}-${i}`);
+    div.classList.remove('correcto','incorrecto');
+    if(sel && +sel.value===p.ok){ div.classList.add('correcto'); aciertos++; }
+    else { div.classList.add('incorrecto'); }
+  });
+  const ok = aciertos===lista.length;
+  estado[id] = {aciertos, total:lista.length, ok};
+  guardar();
+  document.getElementById('res-'+id).innerHTML = `<div class="alert ${ok?'alert-success':'alert-warning'}">Aciertos: <strong>${aciertos}/${lista.length}</strong> ${ok?'🎉 ¡Perfecto!':'Revisa las respuestas marcadas en rojo.'}</div>`;
+}
+
+/* ====== ESCRITURA ====== */
+function corregirEscritura(){
+  const txt = document.getElementById('textoEscritura').value.trim();
+  const palabras = txt.split(/\s+/).filter(Boolean);
+  const req = ['gramática','oralidad','aunque','porque'];
+  const faltan = req.filter(r=>!txt.toLowerCase().includes(r));
+  const ok = palabras.length>=40 && faltan.length===0;
+  estado.escritura = {ok, palabras:palabras.length, faltan};
+  guardar();
+  document.getElementById('res-escritura').innerHTML = `<div class="alert ${ok?'alert-success':'alert-warning'}">
+    Palabras: <strong>${palabras.length}</strong> (mínimo 40)<br>
+    ${faltan.length? 'Faltan: <strong>'+faltan.join(', ')+'</strong>' : '✔ Usaste todas las palabras requeridas.'}
+  </div>`;
+}
+
+/* ====== AUDIO ====== */
+function hablar(t){
+  if(!('speechSynthesis' in window)){ alert('Tu navegador no soporta audio.'); return; }
+  const u = new SpeechSynthesisUtterance(t);
+  u.lang = 'es-ES'; u.rate = .9;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+
+/* ====== RETO ====== */
+function pintarReto(){
+  const items = [
+    ['lectura','📖 Leer el texto', estado.hechos.lectura],
+    ['vocabulario','🔤 Estudiar vocabulario', estado.hechos.vocabulario],
+    ['literal','✅ Comprensión literal', estado.literal?.ok],
+    ['inferencial','🧠 Inferencial', estado.inferencial?.ok],
+    ['compuestas','🔗 Oraciones compuestas', estado.compuestas?.ok],
+    ['escritura','✍️ Producción escrita', estado.escritura?.ok],
+    ['escucha','🎧 Escucha y repite', estado.hechos.escucha]
+  ];
+  document.getElementById('listaReto').innerHTML = items.map(([id,txt,ok])=>
+    `<li class="list-group-item d-flex justify-content-between">${txt}<span>${ok?'✅':'⬜'}</span></li>`).join('');
+}
+function comprobarReto(){
+  const items = [estado.hechos.lectura, estado.hechos.vocabulario, estado.literal?.ok, estado.inferencial?.ok, estado.compuestas?.ok, estado.escritura?.ok, estado.hechos.escucha];
+  const ok = items.every(Boolean);
+  document.getElementById('res-reto').innerHTML = ok
+    ? `<div class="alert alert-success text-center"><span class="badge bg-success insignia-final">🏆 Insignia desbloqueada: <strong>Lector de la Nave · Primera Trilogía</strong> 🚀</span><br><br>¡Has completado los 14 capítulos! La primera trilogía está cerrada. La segunda puede empezar.</div>`
+    : `<div class="alert alert-warning">Todavía falta alguna sección. Revisa la lista.</div>`;
+}
+
+/* ====== TEMA OSCURO ====== */
+function toggleTema(){
+  document.body.classList.toggle('oscuro');
+  const oscuro = document.body.classList.contains('oscuro');
+  document.getElementById('btnTema').textContent = oscuro ? '☀️ Modo claro' : '🌙 Modo oscuro';
+  localStorage.setItem(CLAVE+'_tema', oscuro ? 'oscuro' : 'claro');
+}
+(function(){
+  const t = localStorage.getItem(CLAVE+'_tema');
+  if(t==='oscuro'){ document.body.classList.add('oscuro'); document.getElementById('btnTema').textContent='☀️ Modo claro'; }
+})();
+
+/* ====== EXPORTAR / IMPORTAR JSON ====== */
+function exportarJSON(){
+  const data = {capitulo:14, clave:CLAVE, estado, exportado:new Date().toISOString()};
+  const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'retorica_lee_cap14_progreso.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function importarJSON(ev){
+  const file = ev.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e=>{
+    try{
+      const data = JSON.parse(e.target.result);
+      if(!data.estado) throw new Error('Formato inválido');
+      estado = data.estado;
+      guardar();
+      alert('✔ Progreso importado correctamente.');
+    }catch(err){ alert('❌ Error al importar: '+err.message); }
+  };
+  reader.readAsText(file);
+}
+
+/* ====== REINICIAR ====== */
+function reiniciar(){
+  if(confirm('¿Reiniciar todo el progreso?')){
+    localStorage.removeItem(CLAVE);
+    estado = {hechos:{}, literal:null, inferencial:null, compuestas:null, escritura:null};
+    actualizarProgreso();
+    document.querySelectorAll('.alert').forEach(a=>a.remove());
+    document.querySelectorAll('.correcto,.incorrecto').forEach(d=>d.classList.remove('correcto','incorrecto'));
+    document.getElementById('textoEscritura').value='';
+  }
+}
+
+actualizarProgreso();
+</script>
+</body>
+</html>
